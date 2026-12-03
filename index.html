@@ -910,24 +910,5 @@ a.tag,button.tag{padding:0 18px !important;font-size:14px !important;display:inl
   if (ribs.length) requestAnimationFrame(tick);
 })();
 </script>
-<script>
-(function () {
-  // Hero photo stays put while the page scrolls, so the text moves up over it
-  var hero = document.getElementById('top'); if (!hero) return;
-  var img = hero.querySelector(':scope > img'); if (!img) return;
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  img.style.willChange = 'transform';
-  var ticking = false;
-  function update() {
-    ticking = false;
-    var r = hero.getBoundingClientRect();
-    if (r.bottom < 0) return;
-    img.style.transform = 'translate3d(0,' + Math.max(0, -r.top) + 'px,0)';
-  }
-  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-  window.addEventListener('resize', update);
-  update();
-})();
-</script>
 </body>
 </html>
