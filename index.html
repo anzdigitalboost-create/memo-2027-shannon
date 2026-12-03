@@ -301,6 +301,12 @@ a.tag,button.tag{padding:0 18px !important;font-size:14px !important;display:inl
 .mega-all,.m-all,.mega-past{justify-content:flex-start !important;gap:6px !important}
 .chev{flex-shrink:0;transition:transform .3s cubic-bezier(.65,0,.35,1)}
 a:hover > .chev{transform:translateX(3px)}
+/* Phone cart button: icon centred in the circle */
+@media (max-width:640px){.boxbtn{justify-content:center !important;align-items:center !important;padding:0 !important;gap:0 !important;width:48px !important;height:48px !important}.boxbtn .boxicon{width:36px !important;height:36px !important;margin:0 !important}}
+.snav--phone .boxbtn{justify-content:center !important;align-items:center !important;padding:0 !important;gap:0 !important;width:48px !important;height:48px !important}.snav--phone .boxicon{width:36px !important;height:36px !important;margin:0 !important}
+/* Footer tagline uses the heading style */
+footer p:has(> .hl){font-family:"Edu-camera",Geist,system-ui,sans-serif !important;font-weight:400 !important;text-transform:uppercase;letter-spacing:0 !important;line-height:1.35 !important}
+footer p:has(> .hl) .hl{padding:.02em .3em .04em;display:inline-block;margin-top:6px}
 </style>
 </head>
 <body>
