@@ -291,6 +291,12 @@ a.tag,button.tag{padding:0 18px !important;font-size:14px !important;display:inl
 #top h1{font-size:clamp(40px,5.3vw,78px) !important;max-width:none !important;text-wrap:wrap !important}
 #top .hero-body > div{max-width:min(1120px,100%) !important}
 @media (max-width:640px){#top h1{font-size:40px !important}}
+/* Desktop: every heading fits on 2 lines */
+@media (min-width:1024px){
+  #why-title{max-width:none !important}
+  #why-title,.why > div:has(> #why-title){max-width:min(1160px,100%) !important}
+  .statement p{max-width:none !important;font-size:clamp(40px,4.3vw,70px) !important}
+}
 </style>
 </head>
 <body>
