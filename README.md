@@ -51,6 +51,7 @@ Edits here do not touch the original repo or its live page.
 - 2026-12-05 – round 7 (postcode check):
   - Delivery section has a "Check your postcode" box. Results: free / on the edge (call to check the street) / outside the zone ($1 per km) / not sure (call) / outside Auckland.
   - Postcode lists are in the script just before </body> (FREE, EDGE, OUT). They were drawn from the zone on the live site and the map; Memo must confirm them before launch. Edge postcodes: 0604 Titirangi, 0612 Henderson Valley/Swanson, 0618 Hobsonville/Whenuapai, 2102 and 2105 Manurewa.
+- 2026-12-05 – nav hover: About us, Contact us and the Call link now turn into a white button on hover, the same as Shop and Useful info (they used to only change text colour).
 
 ## Keeping in sync / sending changes back
 - Pull new work from the original: `git fetch upstream && git merge upstream/main`
