@@ -33,6 +33,10 @@ Edits here do not touch the original repo or its live page.
   - Our Cakes: 12 cakes (added Mango Oat Milk (Dairy Free), Opera (Gluten Free), Matcha Yuzu Mini; images, prices and ratings from memocakery.co.nz). Filters follow the live site's categories and tags: Core flavours, Seasonal specials, Mini cakes, Fruit-based, Chocolate-based, Vegan and free-from. A cake can sit in several filters.
   - Fewer frames: product cards have no box (photo + text on the white panel), filter bar has no outer box, review section has no outer panel (white cards on the page colour).
   - Removed: Cakes for Every Occasion, Looks as Good as It Tastes + review card, the about bento ("A Little Reminder…"), and the final "Got a celebration coming up?" block.
+- 2026-12-04 – round 4 (full-width bands, fewer buttons):
+  - Every section now runs edge to edge as a full-width band with no rounded box around it: hero, Why, Our Cakes, reviews (cream band), coupon (red/pink strip), Order Today (white), delivery (map to the left edge, cream band), FAQ (white), footer (cream). Content stays in a centred column up to 1360px.
+  - Inner boxes flattened: How steps are plain columns with a red top line; FAQ items are divider lines; delivery text sits on the band; coupon notches removed.
+  - Buttons removed: floating "Order a cake" (order form still opens from the phone menu; the nav box button stays), "Start your order", "Review us on Google", footer "Order a cake", the Call button on the map. Instagram/Facebook in the footer are plain links.
 
 ## Keeping in sync / sending changes back
 - Pull new work from the original: `git fetch upstream && git merge upstream/main`
