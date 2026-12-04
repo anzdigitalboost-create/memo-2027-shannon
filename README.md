@@ -37,6 +37,13 @@ Edits here do not touch the original repo or its live page.
   - Every section now runs edge to edge as a full-width band with no rounded box around it: hero, Why, Our Cakes, reviews (cream band), coupon (red/pink strip), Order Today (white), delivery (map to the left edge, cream band), FAQ (white), footer (cream). Content stays in a centred column up to 1360px.
   - Inner boxes flattened: How steps are plain columns with a red top line; FAQ items are divider lines; delivery text sits on the band; coupon notches removed.
   - Buttons removed: floating "Order a cake" (order form still opens from the phone menu; the nav box button stays), "Start your order", "Review us on Google", footer "Order a cake", the Call button on the map. Instagram/Facebook in the footer are plain links.
+- 2026-12-04 – round 5 (hero, headings, live content, map):
+  - Hero: headline sits higher (centred in the photo, clear of the ribbon); the small paragraph under it is removed.
+  - Chef Jiemin Aw has left Memo: her name is removed everywhere (meta description, hero, Why card). Why card 1 is now "10,000+ Cakes a Year" (from the live site's "10k+ cakes sold yearly").
+  - "Why Auckland Chooses Memo", "Our Cakes" and the reviews heading share one script style and size, all centred. Filters centred on desktop.
+  - Reviews heading renamed "Sweet Words from Our Customers", with the live site's line "Real reviews from real people…" underneath.
+  - FAQ: all 8 questions from memocakery.co.nz, lightly edited (was 4). Delivery fee outside the zone is $1 per km (from the live FAQ). Footer email info@memocakery.co.nz.
+  - Map: the red free-delivery line now pulses softly and a yellow light runs round it (CSS mask traced from the map image; turns off for reduced motion).
 
 ## Keeping in sync / sending changes back
 - Pull new work from the original: `git fetch upstream && git merge upstream/main`
