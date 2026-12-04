@@ -53,6 +53,11 @@ Edits here do not touch the original repo or its live page.
   - Delivery section has a "Check your postcode" box. Results: free / on the edge (call to check the street) / outside the zone ($1 per km) / not sure (call) / outside Auckland.
   - Postcode lists are in the script just before </body> (FREE, EDGE, OUT). They were drawn from the zone on the live site and the map; Memo must confirm them before launch. Edge postcodes: 0604 Titirangi, 0612 Henderson Valley/Swanson, 0618 Hobsonville/Whenuapai, 2102 and 2105 Manurewa.
 - 2026-12-05 – nav hover: About us, Contact us and the Call link now turn into a white button on hover, the same as Shop and Useful info (they used to only change text colour).
+- 2026-12-05 – round 8 (phone polish, checked at 360, 375 and 414 px):
+  - Product cards: price and a small round "+" button on one row instead of a full-width red "Add to box" bar under every cake (screen readers still hear "Add to box").
+  - Coupon: photo hidden on phones, red stub shorter.
+  - Headings smaller on phones so the H1 and section titles sit on 2–3 lines; ribbon text slightly smaller.
+  - No sideways scrolling at any of the three widths; phone menu checked.
 
 ## Keeping in sync / sending changes back
 - Pull new work from the original: `git fetch upstream && git merge upstream/main`
