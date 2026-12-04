@@ -8,7 +8,8 @@ Edits here do not touch the original repo or its live page.
 - `index.html`: the full homepage in one file (images and heading font built in). Open it in any browser. This is the same file that runs the live page.
 
 ## Links
-- Shannon's live page: https://anzdigitalboost-create.github.io/memo-2027-shannon/
+- Shannon's live page: https://memo2027.gapdigital.co/ (the old github.io address redirects here)
+  - Domain setup: CNAME record memo2027 → anzdigitalboost-create.github.io in SiteGround DNS for gapdigital.co (Site Tools → Domain → DNS Zone Editor), plus the CNAME file in this repo. To undo: delete that DNS record and the CNAME file.
 - Shannon's repo: https://github.com/anzdigitalboost-create/memo-2027-shannon
 - Original live page: https://gapdigital-dev.github.io/memo-2027/
 - Original repo: https://github.com/gapdigital-dev/memo-2027 (dev by Nuwan C., Shopify lead)
