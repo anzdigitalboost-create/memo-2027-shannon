@@ -62,6 +62,7 @@ Edits here do not touch the original repo or its live page.
   - Products on phones: two per row going down the page (was two rows scrolling sideways, which looked like four per row). First 6 cakes show, then a "Show all 12 cakes" link; filters show every match. Descriptions hidden on phones (name, rating, price, + stay).
   - Tighter spacing on phones: hero, Why cards, reviews, coupon, How, map (240px), delivery table, FAQ, footer.
 - 2026-12-05 – menu icon now three lines (was two); no-cache meta tags so phones and in-app browsers fetch the latest version.
+- 2026-12-05 – round 10: phones show the whole delivery map (no crop of the red line). FAQ cut to 6: removed "Can I walk in and buy a cake?" (no store yet) and "When will my cake be delivered?" (times are already in the delivery table).
 
 ## Keeping in sync / sending changes back
 - Pull new work from the original: `git fetch upstream && git merge upstream/main`
