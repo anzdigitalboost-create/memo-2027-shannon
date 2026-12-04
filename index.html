@@ -1080,12 +1080,18 @@ section[aria-labelledby="zone-title"] .photo img{transform:none !important}
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var ribs = [['rib1', 0.5], ['rib2', 0.4]].map(function (r) { return [document.querySelector('textPath[href="#' + r[0] + '"]'), r[1]]; }).filter(function (r) { return r[0]; });
   var cur = ribs.map(function () { return null; });
-  function tick() {
+  /* the text also drifts left on its own, looping one phrase length so the join never shows */
+  var SPEED = calm ? 0 : 32, drift = 0, last = null;
+  var seg = ribs.map(function (r) { var n = (r[0].textContent.match(/DID YOU GET THE MEMO\?/g) || [1]).length; return r[0].getComputedTextLength() / n || 600; });
+  function tick(t) {
+    var dt = last === null ? 0 : Math.min(0.1, (t - last) / 1000); last = t;
+    drift += SPEED * dt;
     ribs.forEach(function (r, i) {
       var top = r[0].ownerSVGElement.getBoundingClientRect().top;
       var target = -700 + top * r[1] * (calm ? 0.5 : 1);
       cur[i] = cur[i] === null ? target : cur[i] + (target - cur[i]) * 0.18;
-      r[0].setAttribute('startOffset', String(Math.round(cur[i] * 10) / 10));
+      var off = cur[i] - (drift % seg[i]);
+      r[0].setAttribute('startOffset', String(Math.round(off * 10) / 10));
     });
     requestAnimationFrame(tick);
   }

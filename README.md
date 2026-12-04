@@ -64,6 +64,7 @@ Edits here do not touch the original repo or its live page.
 - 2026-12-05 – menu icon now three lines (was two); no-cache meta tags so phones and in-app browsers fetch the latest version.
 - 2026-12-05 – round 10: phones show the whole delivery map (no crop of the red line). FAQ cut to 6: removed "Can I walk in and buy a cake?" (no store yet) and "When will my cake be delivered?" (times are already in the delivery table).
 - 2026-12-05 – FAQ: all questions start closed (the first one used to open by default).
+- 2026-12-05 – ribbon text now scrolls left on its own (loops one phrase at a time so the join never shows); page scrolling still nudges it. Stops for reduced-motion users.
 
 ## Keeping in sync / sending changes back
 - Pull new work from the original: `git fetch upstream && git merge upstream/main`
