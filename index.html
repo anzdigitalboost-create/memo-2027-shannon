@@ -492,6 +492,40 @@ section[aria-labelledby="zone-title"] .photo img{transform:none !important}
   /* ribbon text a touch smaller so more of the line shows */
   .rib text{font-size:28px !important}
 }
+
+/* ---------- Round 9: phone grid and a shorter page ---------- */
+.menu-more{display:none}
+@media (max-width:640px){
+  /* products: two per row, page scrolls down (no sideways strip) */
+  .g-menu{display:grid !important;grid-template-columns:1fr 1fr !important;grid-template-rows:none !important;grid-auto-flow:row !important;grid-auto-columns:auto !important;overflow:visible !important;margin:0 !important;padding:0 !important;gap:24px 12px !important;scroll-snap-type:none !important}
+  .g-menu > article{gap:8px !important}
+  .g-menu > article > div:nth-child(2) > p:first-of-type{display:none !important}
+  .g-menu .photo{border-radius:16px !important}
+  .more-hidden{display:none !important}
+  .menu-more{display:block;margin:4px auto 0;background:none;border:0;padding:10px 4px;font:500 15px/1.3 Geist,system-ui,sans-serif;color:#0e0f0c;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+  .menu-more[hidden]{display:none}
+  /* tighter sections */
+  .hero{min-height:400px !important}
+  .why{padding:36px 20px 28px !important;gap:24px !important}
+  .g-why > li{min-height:0 !important;padding:20px !important;gap:10px !important}
+  .g-why > li > p{margin-top:12px !important}
+  #menu{padding:12px 20px 40px !important;gap:18px !important}
+  #google-reviews{padding:40px 20px 36px !important;gap:20px !important}
+  .coupon-stub{padding:22px 20px 18px !important}
+  .coupon-big{font-size:56px !important}
+  .coupon-body{padding:24px 20px 28px !important;gap:12px !important}
+  .coupon-copy{gap:10px !important}
+  #how{padding:40px 20px !important;gap:24px !important}
+  #how ol > li{padding-top:14px !important}
+  section[aria-labelledby="zone-title"] > .photo{min-height:240px !important}
+  section[aria-labelledby="zone-title"] > div:last-child{padding:28px 20px 36px !important;gap:14px !important}
+  section[aria-labelledby="zone-title"] dl > div{padding:10px 0 !important;font-size:14px}
+  #faq{padding:40px 20px !important;gap:16px !important}
+  details.faq summary{padding:16px 0 !important;font-size:16px !important}
+  footer{padding:36px 20px 24px !important;gap:24px !important}
+  .g-foot{gap:20px 16px !important}
+  .g-foot > div{gap:6px !important}
+}
 </style>
 </head>
 <body>
@@ -1089,6 +1123,27 @@ section[aria-labelledby="zone-title"] .photo img{transform:none !important}
   }
   form.addEventListener('submit', function (e) { e.preventDefault(); check(); });
   input.addEventListener('input', function () { input.value = input.value.replace(/\D/g, '').slice(0, 4); if (input.value.length === 4) check(); else out.textContent = ''; });
+})();
+</script>
+<script>
+/* Phones: show 6 cakes, then "Show all" */
+(function () {
+  var g = document.querySelector('.g-menu'); if (!g) return;
+  var b = document.createElement('button'); b.type = 'button'; b.className = 'menu-more'; g.parentNode.insertBefore(b, g.nextSibling);
+  var mq = window.matchMedia('(max-width:640px)'), open = false;
+  function upd() {
+    var cards = [].slice.call(g.querySelectorAll('article[data-cat]'));
+    var vis = cards.filter(function (c) { return c.style.display !== 'none'; });
+    var limit = mq.matches && !open ? 6 : 1e9;
+    cards.forEach(function (c) { c.classList.remove('more-hidden'); });
+    vis.forEach(function (c, i) { if (i >= limit) c.classList.add('more-hidden'); });
+    b.hidden = !(mq.matches && vis.length > 6);
+    b.textContent = open ? 'Show fewer cakes' : 'Show all ' + vis.length + ' cakes';
+  }
+  b.addEventListener('click', function () { open = !open; upd(); if (!open) document.getElementById('menu').scrollIntoView(); });
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-filter]')) { open = false; setTimeout(upd, 0); } });
+  if (mq.addEventListener) mq.addEventListener('change', upd);
+  upd();
 })();
 </script>
 </body>

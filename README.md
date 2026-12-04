@@ -58,6 +58,9 @@ Edits here do not touch the original repo or its live page.
   - Coupon: photo hidden on phones, red stub shorter.
   - Headings smaller on phones so the H1 and section titles sit on 2–3 lines; ribbon text slightly smaller.
   - No sideways scrolling at any of the three widths; phone menu checked.
+- 2026-12-05 – round 9 (phone grid, shorter page):
+  - Products on phones: two per row going down the page (was two rows scrolling sideways, which looked like four per row). First 6 cakes show, then a "Show all 12 cakes" link; filters show every match. Descriptions hidden on phones (name, rating, price, + stay).
+  - Tighter spacing on phones: hero, Why cards, reviews, coupon, How, map (240px), delivery table, FAQ, footer.
 
 ## Keeping in sync / sending changes back
 - Pull new work from the original: `git fetch upstream && git merge upstream/main`
