@@ -27,6 +27,12 @@ Edits here do not touch the original repo or its live page.
   - New order: hero → Why Auckland Chooses Memo → Our Cakes → Google reviews → 10% coupon → Cakes for Every Occasion → photo + review → about → how → delivery → FAQ → CTA.
   - New 10% first-order coupon block (idea from the Figma UI design, built in this page's style). Email form is not connected yet; offer must be confirmed with Memo.
   - Headings in Title Case.
+- 2026-12-04 – round 3 (fewer frames, more cakes):
+  - Hero: removed the "Did you get the memo?" tag (the ribbon already says it) and the Shop all cakes button.
+  - Why cards: titles no longer break at hyphens (non-breaking hyphens); full card text restored.
+  - Our Cakes: 12 cakes (added Mango Oat Milk (Dairy Free), Opera (Gluten Free), Matcha Yuzu Mini; images, prices and ratings from memocakery.co.nz). Filters follow the live site's categories and tags: Core flavours, Seasonal specials, Mini cakes, Fruit-based, Chocolate-based, Vegan and free-from. A cake can sit in several filters.
+  - Fewer frames: product cards have no box (photo + text on the white panel), filter bar has no outer box, review section has no outer panel (white cards on the page colour).
+  - Removed: Cakes for Every Occasion, Looks as Good as It Tastes + review card, the about bento ("A Little Reminder…"), and the final "Got a celebration coming up?" block.
 
 ## Keeping in sync / sending changes back
 - Pull new work from the original: `git fetch upstream && git merge upstream/main`
