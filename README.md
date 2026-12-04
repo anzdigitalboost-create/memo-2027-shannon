@@ -21,6 +21,12 @@ Edits here do not touch the original repo or its live page.
   - Script heading font (Edu-camera) only on the hero H1, "Our cakes" and the final CTA. Other headings use Geist at one size.
   - Copy and SEO: title "Cakes in Auckland with Free Delivery | Memo Cakery" plus a meta description; H1 "Award-winning cakes in Auckland, made to share."; headings "Loved by Auckland cake lovers", "Cakes for every occasion", "Why Auckland chooses Memo", "Vegan, gluten-free and dairy-free", "Free cake delivery", "Order today, ready tomorrow.", "Free cake delivery in Auckland".
   - Why cards tilt less (±1.5°).
+- 2026-12-04 – round 2 (client palette, coupon):
+  - Palette: brand red changed to the client's red-orange #E85248 (was #C73E34); yellow #F2C230 kept; black blocks removed (why card 3 now pale pink, "Order Today" panel now pale pink with white step cards).
+  - Ribbon under the hero is yellow; the area under it is white and runs into the Why panel (white, rounded at the bottom). A small script keeps the white fill inside the page column.
+  - New order: hero → Why Auckland Chooses Memo → Our Cakes → Google reviews → 10% coupon → Cakes for Every Occasion → photo + review → about → how → delivery → FAQ → CTA.
+  - New 10% first-order coupon block (idea from the Figma UI design, built in this page's style). Email form is not connected yet; offer must be confirmed with Memo.
+  - Headings in Title Case.
 
 ## Keeping in sync / sending changes back
 - Pull new work from the original: `git fetch upstream && git merge upstream/main`
