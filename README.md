@@ -44,6 +44,10 @@ Edits here do not touch the original repo or its live page.
   - Reviews heading renamed "Sweet Words from Our Customers", with the live site's line "Real reviews from real people…" underneath.
   - FAQ: all 8 questions from memocakery.co.nz, lightly edited (was 4). Delivery fee outside the zone is $1 per km (from the live FAQ). Footer email info@memocakery.co.nz.
   - Map: the red free-delivery line now pulses softly and a yellow light runs round it (CSS mask traced from the map image; turns off for reduced motion).
+- 2026-12-05 – round 6 (photo-only banner, keyword H1):
+  - Banner has no text now: just the cake photo and the ribbon. The dark brown shade at the bottom of the photo is gone (it was only there to make white text readable).
+  - The H1 opens the first section, in place of "Why Auckland Chooses Memo": "The Yummiest Cakes in Auckland, Delivered Free", with a one-line subline. Built from the live site's ranking title ("Yummiest Cakes in Auckland - Free Delivery"); the live H1 itself is "FIRST TIMER FAVOURITE", which has no keywords.
+  - Page title now matches the live site exactly: "Yummiest Cakes in Auckland - Free Delivery | Memo Cakery". Meta description rewritten from the live one.
 
 ## Keeping in sync / sending changes back
 - Pull new work from the original: `git fetch upstream && git merge upstream/main`
