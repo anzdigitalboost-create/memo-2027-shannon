@@ -14,7 +14,13 @@ Edits here do not touch the original repo or its live page.
 - Original repo: https://github.com/gapdigital-dev/memo-2027 (dev by Nuwan C., Shopify lead)
 
 ## Changes from the original
-- README updated to mark this as Shannon's copy. `index.html` is unchanged so far.
+- 2026-12-04 – calmer homepage:
+  - Ribbon under the hero: the area below the wave is now the page colour, so the hero ends along the wave (no brown strip under the ribbon).
+  - New order: hero → Our cakes → Google reviews → Cakes for every occasion → Why Auckland chooses Memo → photo + review → about → how to order → delivery → FAQ → final CTA.
+  - Removed: second flavour ribbon, the two spinning stickers, 01–04 number pills, eyebrow tags (The menu / Why people choose Memo / Ordering is simple / FAQ), the cake counter and size note in the filter bar, the big red statement line.
+  - Script heading font (Edu-camera) only on the hero H1, "Our cakes" and the final CTA. Other headings use Geist at one size.
+  - Copy and SEO: title "Cakes in Auckland with Free Delivery | Memo Cakery" plus a meta description; H1 "Award-winning cakes in Auckland, made to share."; headings "Loved by Auckland cake lovers", "Cakes for every occasion", "Why Auckland chooses Memo", "Vegan, gluten-free and dairy-free", "Free cake delivery", "Order today, ready tomorrow.", "Free cake delivery in Auckland".
+  - Why cards tilt less (±1.5°).
 
 ## Keeping in sync / sending changes back
 - Pull new work from the original: `git fetch upstream && git merge upstream/main`
