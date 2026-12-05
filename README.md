@@ -69,3 +69,11 @@ Edits here do not touch the original repo or its live page.
 ## Keeping in sync / sending changes back
 - Pull new work from the original: `git fetch upstream && git merge upstream/main`
 - Send a change back to the original: open a pull request from this repo to `gapdigital-dev/memo-2027`.
+
+## Homepage New (clone of design E)
+
+- Live: https://memo2027.gapdigital.co/homepage-new/
+- Rebuilt by hand from Nuwan's claude.ai design "E · Agency look + Memo sections" (desktop and phone views). Folder: `homepage-new/` (own HTML, images in `homepage-new/img/`, Edu-camera font file).
+- Change from the reference: a white fill sits under the yellow ribbon, so the hero photo no longer shows below the ribbon ends.
+- Hero photo: the reference's checkerboard photo was not available, so the page uses Memo's own mini-cakes-on-checked-table photo (memocakery.co.nz, 2024/12/memo-cake.jpg). Swap `homepage-new/img/hero.jpg` to change it.
+- Page is `noindex`. "Add to box" and the email form are preview only.

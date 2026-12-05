@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="robots" content="noindex, nofollow">
+<title>Memo Cakery | Cakes Made to Share, Auckland</title>
+<meta name="description" content="Award-winning cakes, picked up from our kitchen in Newmarket or delivered across Auckland.">
+<link rel="icon" href="https://memocakery.co.nz/wp-content/uploads/2023/08/cropped-Memo-Favicon-32x32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<link rel="preload" href="edu-camera.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Edu-camera";src:url(edu-camera.woff2) format("woff2");font-display:swap}
+:root{
+  --red:#DA5D4B; --red-d:#C64E3D; --yellow:#EBC24C; --purple:#6A4F9C; --cream:#F3EEE8; --pink:#F7E1DD;
+  --ink:#111111; --grey:#5E615C; --line:rgba(17,17,17,.14);
+  --wrap:1200px; --pad:24px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+.disp{font-family:"Edu-camera",Geist,sans-serif;font-weight:400;text-transform:uppercase;line-height:.98;letter-spacing:.005em}
+.wrap{max-width:calc(var(--wrap) + var(--pad)*2);margin:0 auto;padding:0 var(--pad)}
+.eyebrow{color:var(--red);font-weight:500;font-size:17px;margin-bottom:14px}
+.muted{color:var(--grey)}
+.arrow-dot{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--red);flex:none}
+.arrow-dot svg{width:16px;height:16px}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:14px;border:0;cursor:pointer;border-radius:999px;font-weight:600;font-size:17px;white-space:nowrap;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-red{background:var(--red);color:var(--ink);padding:8px 8px 8px 26px}
+.btn-red:hover{background:var(--red-d)}
+.btn-ink{background:var(--ink);color:#fff;padding:8px 8px 8px 28px}
+.btn-ink .arrow-dot{color:var(--ink)}
+.btn-line{border:1.5px solid var(--ink);background:#fff;padding:13px 26px;font-weight:500}
+.btn-line:hover{background:var(--ink);color:#fff}
+.add{background:var(--red);color:#fff;padding:10px 20px;font-size:15px;font-weight:500}
+.add:hover{background:var(--red-d)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;margin:0 8px;min-height:clamp(600px,78vh,760px);color:#fff;overflow:hidden;background:#2a2a2a}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.22) 42%,rgba(0,0,0,0) 70%)}
+.nav{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;align-items:flex-start;justify-content:space-between;padding:18px 28px}
+.nav-l,.nav-r{display:flex;gap:8px;align-items:center;padding-top:0}
+.pill{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;font-size:15px;font-weight:500;white-space:nowrap;transition:background .2s,color .2s}
+.glass{background:rgba(255,255,255,.86);color:var(--ink);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.glass:hover{background:#fff}
+.pill-ink{background:var(--ink);color:#fff;border:0;cursor:pointer}
+.pill-ink b{font-weight:500;opacity:.9}
+.logo{position:absolute;left:50%;top:0;transform:translateX(-50%);background:var(--cream);color:var(--red);padding:12px 34px 14px;border-radius:0 0 22px 22px;font:400 32px/1 "Edu-camera",Geist,sans-serif;letter-spacing:.02em}
+.menu-btn{display:none;border:0;cursor:pointer}
+.menu-pop{display:none;position:absolute;z-index:6;top:70px;left:16px;background:#fff;color:var(--ink);border-radius:20px;padding:10px;box-shadow:0 18px 40px rgba(0,0,0,.18);min-width:200px}
+.menu-pop a{display:block;padding:12px 16px;border-radius:12px;font-weight:500}
+.menu-pop a:hover{background:var(--cream)}
+.menu-pop.open{display:block}
+.hero-body{position:relative;z-index:2;max-width:var(--wrap);margin:0 auto;padding:150px var(--pad) 190px;padding-left:max(var(--pad),calc((100% - 1300px) / 2))}
+.hero h1{font-size:clamp(56px,7.6vw,112px);line-height:.95;max-width:9.5ch;margin-bottom:26px}
+.hero p{font-size:clamp(17px,1.4vw,20px);line-height:1.5;max-width:430px;margin-bottom:30px}
+
+/* ---------- ribbon: white fill under it so the photo never peeks out ---------- */
+.ribbon{position:relative;z-index:3;height:clamp(110px,13vw,190px);margin-top:calc(clamp(110px,13vw,190px) * -.62);pointer-events:none}
+.ribbon svg{display:block;width:100%;height:100%;overflow:visible}
+.ribbon text{font:700 30px Geist,system-ui,sans-serif;letter-spacing:.14em;fill:var(--ink)}
+
+/* ---------- featured ---------- */
+.feat{padding:40px 0 0}
+.feat-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
+.feat-photo{position:relative;border-radius:24px;overflow:hidden;background:#E6E8E8;min-height:560px}
+.feat-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;top:28px;right:28px;width:124px;height:124px;border-radius:50%;background:var(--yellow);display:grid;place-content:center;text-align:center;transform:rotate(-8deg);color:var(--ink)}
+.badge b{display:block;font:400 34px/1 "Edu-camera",Geist,sans-serif}
+.badge span{font:700 13px/1.2 Geist,sans-serif;letter-spacing:.06em}
+.feat-card{background:var(--purple);color:#fff;border-radius:24px;padding:44px 40px 38px;display:flex;flex-direction:column}
+.feat-card h2{font-size:clamp(48px,5.4vw,78px);color:#FBF5EC;margin-bottom:28px}
+.feat-card p{font-size:17px;line-height:1.55;opacity:.95;margin-bottom:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chips span{background:rgba(255,255,255,.18);border-radius:999px;padding:7px 15px;font-size:14px}
+.feat-buy{border-top:1px solid rgba(255,255,255,.3);padding-top:20px;margin-top:auto;display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.price-big{font-size:34px;font-weight:600;line-height:1.1}
+.serves{font-size:14px;opacity:.9;margin-top:4px}
+.add-white{background:#fff;color:var(--purple);padding:8px 8px 8px 24px;font-weight:600}
+.add-white .plus{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--purple);color:#fff;font-size:20px;line-height:1}
+.see{display:inline-block;margin-top:14px;font-weight:600;border-bottom:2px solid #fff;padding-bottom:1px}
+.also{display:flex;align-items:center;gap:18px;margin-top:20px;width:min(100%,380px);background:var(--cream);border-radius:20px;padding:12px 20px 12px 12px;transition:transform .2s}
+.also:hover{transform:translateY(-2px)}
+.also img{width:88px;height:88px;border-radius:12px;object-fit:cover}
+.also b{display:block;font-weight:600;font-size:16px}
+.also small{color:var(--grey);font-size:15px}
+.also .go{margin-left:auto;color:var(--red);font-size:22px}
+
+/* ---------- first-timer favourites ---------- */
+.ft{padding:90px 0 70px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:34px}
+.sec-head h2{font-size:clamp(40px,4.6vw,64px)}
+.sec-head p{max-width:420px;color:var(--grey);font-size:17px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card-img{position:relative;border-radius:20px;overflow:hidden;background:#E6E8E8;aspect-ratio:1/1;margin-bottom:16px}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .card-img img{transform:scale(1.04)}
+.tag{position:absolute;top:14px;left:14px;background:var(--yellow);border-radius:999px;padding:5px 13px;font-size:13px;font-weight:600}
+.card h3{font-size:19px;font-weight:600;line-height:1.3;margin-bottom:8px}
+.rating{font-size:15px;color:var(--grey);margin-bottom:14px}
+.rating i{font-style:normal;color:#E0A526}
+.card-buy{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.card-buy b{font-size:18px;font-weight:600}
+.center{text-align:center;margin-top:46px}
+
+/* ---------- everyone gets a slice ---------- */
+.band{background:var(--cream)}
+.slice{padding:96px 0}
+.slice-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.slice h2{font-size:clamp(40px,4.6vw,64px);margin-bottom:34px}
+.diet{display:flex;flex-direction:column;gap:10px}
+.diet a{display:flex;align-items:center;gap:20px;background:#fff;border-radius:18px;padding:16px 22px 16px 16px;transition:transform .2s}
+.diet a:hover{transform:translateX(4px)}
+.dot{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:17px;flex:none}
+.diet b{display:block;font-weight:600;font-size:18px}
+.diet small{color:var(--grey);font-size:15px}
+.diet .n{margin-left:auto;display:flex;align-items:center;gap:12px;font-weight:600;font-size:16px;white-space:nowrap}
+.thumbs{display:flex}
+.thumbs img{width:34px;height:34px;border-radius:50%;border:2px solid #fff;object-fit:cover;margin-left:-10px;background:#eee}
+.thumbs img:first-child{margin-left:0}
+.allergy{margin-top:30px;color:var(--grey);font-size:16px;max-width:560px}
+.slice-photo{position:relative;border-radius:24px;overflow:hidden;background:#E6E8E8;aspect-ratio:1/1.2}
+.slice-photo img{width:100%;height:100%;object-fit:cover}
+.slice-photo .tag{top:22px;left:22px;font-size:15px;padding:7px 16px;transform:rotate(-4deg)}
+
+/* ---------- reviews ---------- */
+.reviews{padding:100px 0 90px}
+.reviews h2{font-size:clamp(40px,5vw,72px);margin-bottom:24px}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px}
+.rev{border-radius:22px;padding:26px 26px 28px;box-shadow:0 1px 0 var(--line),0 10px 30px rgba(17,17,17,.04);border:1px solid rgba(17,17,17,.06)}
+.stars{color:#E0A526;letter-spacing:2px;font-size:18px;margin-bottom:14px}
+.rev p{color:#3a3c38;font-size:17px;line-height:1.6;margin-bottom:16px}
+.rev b{font-weight:600}
+
+/* ---------- coupon ---------- */
+.coupon{display:grid;grid-template-columns:clamp(240px,21vw,310px) 1fr;margin:0 8px}
+.coupon-l{background:var(--red);color:#fff;display:grid;place-content:center;text-align:center;padding:60px 24px}
+.coupon-l b{display:block;font:400 clamp(64px,6.4vw,92px)/1 "Edu-camera",Geist,sans-serif}
+.coupon-l span{font-weight:600;font-size:17px}
+.coupon-r{background:var(--pink);padding:62px clamp(28px,3vw,64px)}
+.coupon-r h2{font-size:clamp(30px,3vw,44px);margin-bottom:14px}
+.coupon-r p{color:#4b4d49;max-width:520px;margin-bottom:26px}
+.sub{display:flex;gap:10px;flex-wrap:wrap}
+.sub input{flex:0 1 320px;min-width:0;height:54px;border-radius:999px;border:1px solid rgba(17,17,17,.16);background:#fff;padding:0 22px;font-size:16px;outline:none}
+.sub input:focus{border-color:var(--red)}
+.sub .btn-red{color:#fff}
+.sub-ok{display:none;margin-top:14px;font-weight:600;color:var(--red-d)}
+
+/* ---------- steps ---------- */
+.steps{padding:100px 0 96px}
+.steps h2{font-size:clamp(40px,5vw,72px);margin-bottom:48px}
+.steps ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.steps li{border-top:2px solid var(--red);padding-top:20px}
+.steps .num{color:var(--red);font-weight:500;font-size:15px;margin-bottom:12px}
+.steps h3{font-size:20px;font-weight:600;margin-bottom:8px}
+.steps li p{color:#3a3c38}
+
+/* ---------- pickup / delivery ---------- */
+.get{padding:96px 0 110px}
+.get h2{font-size:clamp(40px,4.8vw,66px);margin-bottom:24px}
+.get .lead{color:var(--grey);max-width:400px;margin-bottom:48px}
+.get-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:1140px}
+.get-card{border-radius:24px;padding:36px 36px 30px}
+.get-card.y{background:var(--yellow)}
+.get-card.w{background:#fff}
+.get-card h3{font:400 40px/1 "Edu-camera",Geist,sans-serif;text-transform:uppercase;margin-bottom:16px}
+.get-card p{margin-bottom:24px}
+.kv{display:grid;grid-template-columns:auto 1fr;column-gap:24px}
+.kv dt,.kv dd{padding:14px 0;border-top:1px solid var(--line)}
+.kv dt{font-weight:600}
+.kv dd{text-align:right;color:var(--grey)}
+.get-card.y .kv dt,.get-card.y .kv dd{border-color:rgba(17,17,17,.2)}
+.get-card.y .kv dd{color:#5a4a1a}
+
+/* ---------- faq ---------- */
+.faq{padding:100px 0 110px}
+.faq-grid{display:grid;grid-template-columns:.75fr 1fr;gap:64px}
+.faq h2{font-size:clamp(44px,5vw,72px);margin-bottom:24px}
+.faq-intro{color:var(--grey);max-width:420px}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-weight:600;font-size:18px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--red);font-weight:400;font-size:22px;line-height:1}
+details[open] summary::after{content:"\2013"}
+details p{padding:0 0 24px;color:var(--grey);max-width:680px}
+
+/* ---------- footer ---------- */
+footer{background:var(--cream);margin:0 8px;padding:84px 0 36px}
+.foot{display:grid;grid-template-columns:1.25fr repeat(4,1fr);gap:28px}
+.foot-logo{font:400 46px/1 "Edu-camera",Geist,sans-serif;color:var(--red);margin-bottom:30px}
+.foot-memo{font:400 26px/1.02 "Edu-camera",Geist,sans-serif;text-transform:uppercase;margin-bottom:12px}
+.foot-pill{display:inline-block;background:var(--red);color:#FBF5EC;border-radius:999px;padding:10px 24px 10px 10px;font:400 26px/1.02 "Edu-camera",Geist,sans-serif;text-transform:uppercase}
+.foot h4{font-size:18px;font-weight:600;margin-bottom:16px}
+.foot ul{list-style:none}
+.foot li{margin-bottom:12px;color:var(--grey);font-size:16px}
+.foot li a:hover{color:var(--ink)}
+.foot-bot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:48px;padding-top:28px;color:var(--grey);font-size:15px}
+
+/* ---------- tablet ---------- */
+@media (max-width:1100px){
+  .nav-l .pill.hide-t{display:none}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .foot{grid-template-columns:repeat(3,1fr)}
+  .foot > div:first-child{grid-column:1 / -1}
+}
+@media (max-width:900px){
+  .nav-l .pill:not(.menu-btn),.nav-r .pill.phone{display:none}
+  .menu-btn{display:inline-flex}
+  .logo{position:static;transform:none;border-radius:999px;padding:0 26px;height:52px;display:inline-flex;align-items:center;font-size:30px}
+  .nav{align-items:center;padding:16px 16px}
+  .feat-grid,.slice-grid,.faq-grid,.get-grid{grid-template-columns:1fr}
+  .feat-photo{min-height:0;aspect-ratio:1/.86}
+  .slice-photo{order:-1;aspect-ratio:1/1.1}
+  .slice-grid{gap:40px}
+  .rev-grid{grid-template-columns:1fr}
+  .coupon{grid-template-columns:1fr}
+  .steps ol{grid-template-columns:1fr;gap:26px}
+  .faq-grid{gap:36px}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:18px}
+}
+/* ---------- phone ---------- */
+@media (max-width:600px){
+  :root{--pad:20px}
+  body{font-size:16px}
+  .hero{min-height:560px}
+  .hero::after{background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.35) 60%,rgba(0,0,0,.2))}
+  .hero-body{padding:120px 20px 150px}
+  .hero h1{font-size:clamp(48px,14.5vw,64px);margin-bottom:22px}
+  .pill{height:46px;padding:0 20px;font-size:16px}
+  .logo{height:50px;font-size:27px;padding:0 24px}
+  .ribbon{height:92px;margin-top:-58px}
+  .ribbon text{font-size:34px}
+  .feat{padding-top:24px}
+  .feat-card{padding:32px 26px 30px}
+  .feat-card h2{font-size:clamp(44px,13vw,56px)}
+  .feat-buy{flex-direction:column}
+  .also{width:100%}
+  .ft{padding:64px 0 52px}
+  .sec-head h2,.slice h2,.get h2{font-size:clamp(36px,10.5vw,46px)}
+  .cards{gap:14px 14px}
+  .card-img{border-radius:16px;margin-bottom:12px}
+  .tag{top:10px;left:10px;font-size:12px;padding:4px 10px}
+  .card h3{font-size:16px}
+  .rating{font-size:14px;margin-bottom:10px}
+  .card-buy{flex-direction:column;align-items:stretch;gap:10px}
+  .card-buy .add{justify-content:center;width:100%;padding:11px 10px}
+  .slice{padding:56px 0 60px}
+  .diet a{gap:14px;padding:14px 14px 14px 12px}
+  .dot{width:46px;height:46px;font-size:15px}
+  .diet .thumbs{display:none}
+  .diet small{font-size:14px}
+  .reviews{padding:64px 0 60px}
+  .reviews h2,.steps h2,.faq h2{font-size:clamp(36px,10.5vw,46px)}
+  .rev-grid{margin-top:36px;gap:16px}
+  .coupon-l{padding:44px 20px}
+  .coupon-r{padding:44px 20px 48px}
+  .coupon-r h2{font-size:clamp(30px,9vw,38px)}
+  .sub input{flex:1 1 100%;width:100%}
+  .sub .btn{width:100%;justify-content:space-between}
+  .steps{padding:64px 0}
+  .steps h2{margin-bottom:34px}
+  .get{padding:60px 0 70px}
+  .get .lead{margin-bottom:32px}
+  .get-card{padding:28px 24px 22px}
+  .faq{padding:64px 0 72px}
+  footer{padding:56px 0 28px}
+  .foot{grid-template-columns:1fr 1fr;gap:30px 20px}
+  .foot-bot{flex-direction:column;gap:6px}
+}
+/* sections that are also .wrap keep their side padding */
+.wrap{padding-left:var(--pad) !important;padding-right:var(--pad) !important}
+@media (max-width:400px){
+  .nav{padding:14px 12px;gap:6px}
+  .pill{height:44px;padding:0 15px;font-size:15px}
+  .logo{height:46px;font-size:24px;padding:0 16px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important}}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <img class="hero-img" src="img/hero.jpg" alt="Memo mini cakes on a checked table" fetchpriority="high">
+  <nav class="nav" aria-label="Main">
+    <div class="nav-l">
+      <button class="pill glass menu-btn" type="button" aria-expanded="false" aria-controls="menu-pop">Menu</button>
+      <a class="pill glass" href="#favourites">Menu</a>
+      <a class="pill glass" href="#favourites">Shop cakes</a>
+      <a class="pill glass hide-t" href="#how">How it works</a>
+      <a class="pill glass" href="#faq">Help</a>
+    </div>
+    <a class="logo" href="#top" aria-label="Memo Cakery home">MEMO</a>
+    <div class="nav-r">
+      <a class="pill glass phone" href="tel:0225839000">022 583 9000</a>
+      <button class="pill pill-ink" type="button" id="box-btn">Your box <b>·<span id="box-count">0</span></b></button>
+    </div>
+    <div class="menu-pop" id="menu-pop">
+      <a href="#favourites">Shop cakes</a>
+      <a href="#how">How it works</a>
+      <a href="#getting">Pickup and delivery</a>
+      <a href="#faq">Help</a>
+      <a href="tel:0225839000">022 583 9000</a>
+    </div>
+  </nav>
+  <div class="hero-body">
+    <h1 class="disp">Cakes made to share</h1>
+    <p>Award-winning cakes, picked up from our kitchen in Newmarket or delivered across Auckland.</p>
+    <a class="btn btn-red" href="#favourites">Shop all cakes <span class="arrow-dot"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a>
+  </div>
+</header>
+
+<div class="ribbon" aria-hidden="true">
+  <svg viewBox="0 0 1600 240" preserveAspectRatio="xMidYMin slice">
+    <defs><path id="rib" d="M-120,118 C160,168 420,64 760,104 S1300,150 1720,70"/></defs>
+    <!-- white fill from the ribbon's centre line down: covers the photo under the ribbon -->
+    <path d="M-120,118 C160,168 420,64 760,104 S1300,150 1720,70 L1720,240 L-120,240 Z" fill="#fff"/>
+    <use href="#rib" fill="none" stroke="#EBC24C" stroke-width="58"/>
+    <text dy="11"><textPath id="rib-text" href="#rib" startOffset="0">DID YOU GET THE MEMO? · SIMPLE DONE RIGHT · DID YOU GET THE MEMO? · SIMPLE DONE RIGHT · DID YOU GET THE MEMO? · SIMPLE DONE RIGHT · DID YOU GET THE MEMO? · SIMPLE DONE RIGHT · DID YOU GET THE MEMO? · SIMPLE DONE RIGHT · DID YOU GET THE MEMO? · SIMPLE DONE RIGHT ·</textPath></text>
+  </svg>
+</div>
+
+<main>
+<section class="feat wrap" aria-labelledby="feat-title">
+  <div class="feat-grid">
+    <div class="feat-photo">
+      <img src="img/ube.jpg" alt="Ube Cream Cheese cake on a white stand" loading="lazy">
+      <div class="badge" aria-hidden="true"><b>NEW</b><span>FLAVOUR</span></div>
+    </div>
+    <div class="feat-card">
+      <h2 class="disp" id="feat-title">Ube cream cheese</h2>
+      <p>Ube mousse, cream cheese spread and ube sponge. Sweet, a little nutty and, yes, really that purple.</p>
+      <div class="chips"><span>Ube mousse</span><span>Cream cheese spread</span><span>Ube sponge</span></div>
+      <div class="feat-buy">
+        <div>
+          <div class="price-big">from $85</div>
+          <div class="serves">Medium serves 8 · Large serves 12</div>
+          <a class="see" href="https://memocakery.co.nz/">See the cake</a>
+        </div>
+        <button class="btn add-white js-add" type="button">Add to box <span class="plus">+</span></button>
+      </div>
+    </div>
+  </div>
+  <a class="also" href="https://memocakery.co.nz/">
+    <img src="img/kaya.jpg" alt="Kaya Toast Cakewich" loading="lazy">
+    <div><b>Kaya Toast Cakewich</b><small>Also new · $75</small></div>
+    <span class="go" aria-hidden="true">→</span>
+  </a>
+</section>
+
+<section class="ft wrap" id="favourites" aria-labelledby="ft-title">
+  <p class="eyebrow">New to Memo? Start here</p>
+  <div class="sec-head">
+    <h2 class="disp" id="ft-title">First-timer favourites</h2>
+    <p>Our bestsellers, and the cakes people come back for.</p>
+  </div>
+  <div class="cards">
+    <article class="card">
+      <div class="card-img"><img src="img/matcha-yuzu.jpg" alt="Matcha Yuzu cake" loading="lazy"><span class="tag">Bestseller</span></div>
+      <h3>Matcha Yuzu</h3>
+      <div class="rating"><i>★</i> 4.9 · 49 reviews</div>
+      <div class="card-buy"><b>from $85</b><button class="btn add js-add" type="button">Add to box</button></div>
+    </article>
+    <article class="card">
+      <div class="card-img"><img src="img/pistachio-knafeh.jpg" alt="Pistachio Knafeh Chocolate cake" loading="lazy"><span class="tag">Bestseller</span></div>
+      <h3>Pistachio Knafeh Chocolate</h3>
+      <div class="rating"><i>★</i> 4.8 · 45 reviews</div>
+      <div class="card-buy"><b>from $75</b><button class="btn add js-add" type="button">Add to box</button></div>
+    </article>
+    <article class="card">
+      <div class="card-img"><img src="img/ube.jpg" alt="Ube Cream Cheese cake" loading="lazy"><span class="tag">Bestseller</span></div>
+      <h3>Ube Cream Cheese</h3>
+      <div class="rating"><i>★</i> 4.9 · 49 reviews</div>
+      <div class="card-buy"><b>from $85</b><button class="btn add js-add" type="button">Add to box</button></div>
+    </article>
+    <article class="card">
+      <div class="card-img"><img src="img/dark-chocolate-almond.jpg" alt="Dark Chocolate Almond cake" loading="lazy"><span class="tag">Bestseller</span></div>
+      <h3>Dark Chocolate Almond</h3>
+      <div class="rating"><i>★</i> 4.9 · 39 reviews</div>
+      <div class="card-buy"><b>from $85</b><button class="btn add js-add" type="button">Add to box</button></div>
+    </article>
+  </div>
+  <div class="center"><a class="btn btn-ink" href="https://memocakery.co.nz/">Shop all cakes <span class="arrow-dot"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a></div>
+</section>
+
+<div class="band">
+<section class="slice wrap" aria-labelledby="slice-title">
+  <div class="slice-grid">
+    <div>
+      <p class="eyebrow">Vegan, gluten free, dairy free, egg free</p>
+      <h2 class="disp" id="slice-title">Everyone gets a slice</h2>
+      <div class="diet">
+        <a href="https://memocakery.co.nz/"><span class="dot" style="background:#C8DCA0">VG</span><div><b>Vegan</b><small>No animal products at all.</small></div><span class="n"><span class="thumbs"><img src="img/chocolate-berry-vegan.jpg" alt=""><img src="img/lychee-strawberry.jpg" alt=""></span>2 cakes →</span></a>
+        <a href="https://memocakery.co.nz/"><span class="dot" style="background:var(--yellow)">GF</span><div><b>Gluten free</b><small>Made without gluten ingredients.</small></div><span class="n"><span class="thumbs"><img src="img/pistachio-knafeh.jpg" alt=""></span>1 cake →</span></a>
+        <a href="https://memocakery.co.nz/"><span class="dot" style="background:#F6DCD6">DF</span><div><b>Dairy free</b><small>No milk, butter or cream.</small></div><span class="n"><span class="thumbs"><img src="img/chocolate-berry-vegan.jpg" alt=""><img src="img/lychee-strawberry.jpg" alt=""><img src="img/tiramisu.jpg" alt=""></span>3 cakes →</span></a>
+        <a href="https://memocakery.co.nz/"><span class="dot" style="background:#EFE7DD">EF</span><div><b>Egg free</b><small>Made without eggs.</small></div><span class="n"><span class="thumbs"><img src="img/tiramisu.jpg" alt=""><img src="img/chocolate-berry-vegan.jpg" alt=""><img src="img/lychee-strawberry.jpg" alt=""></span>3 cakes →</span></a>
+      </div>
+      <p class="allergy">Made in a kitchen that also handles nuts, gluten, dairy and egg. Serious allergy? Message us before you order and someone from our team will help.</p>
+    </div>
+    <div class="slice-photo">
+      <img src="img/vegan.jpg" alt="Vegan chocolate berry cake topped with cream and edible flowers" loading="lazy">
+      <span class="tag">100% vegan</span>
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="reviews wrap" aria-labelledby="rev-title">
+  <p class="eyebrow">4.9 stars on Google</p>
+  <h2 class="disp" id="rev-title">Sweet words from our customers</h2>
+  <a class="btn btn-line" href="https://www.google.com/search?q=Memo+Cakery+reviews" target="_blank" rel="noopener">Read all reviews</a>
+  <div class="rev-grid">
+    <figure class="rev"><div class="stars">★★★★★</div><p>“Absolutely loved our experience with Memo Cakery! They were so accommodating and helpful, especially considering I only placed my order over the phone the day before the birthday celebration.”</p><figcaption><b>Bunny Radio</b> · Google review</figcaption></figure>
+    <figure class="rev"><div class="stars">★★★★★</div><p>“Amazing cakes. Have bought it for birthdays, even had 5 ordered in for my wedding party of 100 last year. My go to and family's go to for the last 2 years.”</p><figcaption><b>Phoebe Law</b> · Google review</figcaption></figure>
+    <figure class="rev"><div class="stars">★★★★★</div><p>“Ordered the Pistachio Knafeh cake for my daughter's birthday. It was my first time ordering, on a recommendation from a friend. The standard size was just enough for the three of us.”</p><figcaption><b>Gladys Faye Tagupa</b> · Google review</figcaption></figure>
+  </div>
+</section>
+
+<section class="coupon" aria-labelledby="coupon-title">
+  <div class="coupon-l"><b>10%</b><span>off your first order</span></div>
+  <div class="coupon-r">
+    <h2 class="disp" id="coupon-title">Your first Memo, a little sweeter</h2>
+    <p>Join the Memo list for 10% off your first order, plus first look at new flavours.</p>
+    <form class="sub" id="sub-form">
+      <input type="email" required placeholder="you@email.com" aria-label="Email address">
+      <button class="btn btn-red" type="submit">Get my 10% off <span class="arrow-dot"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></button>
+    </form>
+    <p class="sub-ok" id="sub-ok">Thanks! This is a preview page, so no email was sent.</p>
+  </div>
+</section>
+
+<section class="steps wrap" id="how" aria-labelledby="steps-title">
+  <h2 class="disp" id="steps-title">Order today, ready tomorrow</h2>
+  <ol>
+    <li><div class="num">01</div><h3>Pick your cake</h3><p>Choose a flavour and size, and add a message for the top.</p></li>
+    <li><div class="num">02</div><h3>Choose a day at checkout</h3><p>Pick up from our kitchen in Newmarket, or have it delivered.</p></li>
+    <li><div class="num">03</div><h3>Share the memo</h3><p>Keep it in the fridge and take it out 15 minutes before serving.</p></li>
+  </ol>
+</section>
+
+<div class="band">
+<section class="get wrap" id="getting" aria-labelledby="get-title">
+  <p class="eyebrow">Getting your cake</p>
+  <h2 class="disp" id="get-title">Pick it up or we bring it</h2>
+  <p class="lead">Choose at checkout. You'll see any delivery fee before you pay.</p>
+  <div class="get-grid">
+    <div class="get-card y">
+      <h3>Pickup</h3>
+      <p>From our kitchen in Newmarket, 143 Carlton Gore Road. Give the cafe team the name on your order.</p>
+      <dl class="kv"><dt>Cost</dt><dd>Free</dd><dt>When</dt><dd>[Pickup times]</dd></dl>
+    </div>
+    <div class="get-card w">
+      <h3>Delivery</h3>
+      <p>We deliver across Auckland, at times that avoid the traffic so your cake arrives fresh and cool.</p>
+      <dl class="kv"><dt>Cost</dt><dd>Shown at checkout from your address</dd><dt>When</dt><dd>Weekdays 6pm to 10pm · Weekends 10am to 2pm</dd></dl>
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="faq wrap" id="faq" aria-labelledby="faq-title">
+  <div class="faq-grid">
+    <div>
+      <h2 class="disp" id="faq-title">Got a question?</h2>
+      <p class="faq-intro">Missed the cut-off or need something special? Call us or message us on Instagram and we'll do our best.</p>
+    </div>
+    <div>
+      <details open><summary>How far ahead should I order?</summary><p>24 hours in general, and that is what the website is built on. Missed the cut-off? Call or message us and we will try our best.</p></details>
+      <details><summary>Do you deliver, and where?</summary><p>Yes, across Auckland. Delivery is free across most of urban Auckland: north to Albany, south to Manukau City Centre, west to Westgate and east to Flat Bush and the Eastern Bays. Outside that we charge $1 per km, shown at checkout.</p></details>
+      <details><summary>How does pickup work?</summary><p>We share a commercial kitchen with Gilli Cafe in Newmarket, 143 Carlton Gore Road. Give the cafe staff the name on your order and they'll bring your cake out.</p></details>
+      <details><summary>What sizes do the cakes come in?</summary><p>Three round sizes: small 5 inch (serves 4, some flavours only), medium 7 inch (serves 8) and large 9 inch (serves 12). Some cakes also come in a rectangle.</p></details>
+      <details><summary>Can you write a message on the cake?</summary><p>Yes, as long as it isn't too long. Longer messages can go on a card instead. Leave us a note at checkout.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="foot-logo">MEMO</div>
+        <div class="foot-memo">Did you get the memo?</div>
+        <div class="foot-pill">Simple done right.</div>
+      </div>
+      <div><h4>Shop</h4><ul><li><a href="#favourites">All cakes</a></li><li><a href="#favourites">Core flavours</a></li><li><a href="#favourites">Seasonal specials</a></li><li><a href="#favourites">Mini cakes</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="#how">How it works</a></li><li><a href="#faq">FAQ</a></li><li><a href="#getting">Pickup and delivery</a></li><li><a href="https://memocakery.co.nz/about-us/">About us</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="https://www.instagram.com/memocakery/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/memocakery/" target="_blank" rel="noopener">Facebook</a></li></ul></div>
+      <div><h4>Talk to us</h4><ul><li><a href="tel:0225839000">022 583 9000</a></li><li><a href="mailto:info@memocakery.co.nz">info@memocakery.co.nz</a></li><li>143 Carlton Gore Road, Newmarket</li></ul></div>
+    </div>
+    <div class="foot-bot"><span>© 2027 Memo Cakery</span><span>Pickup in Newmarket · Delivery across Auckland</span></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // ribbon: text slides along the wave
+  var tp = document.getElementById('rib-text');
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (tp && !calm) {
+    var seg = 0, x = 0, last = null;
+    function measure() {
+      var t = tp.parentNode; var n = (t.textContent.match(/DID YOU GET THE MEMO\?/g) || [1]).length;
+      seg = t.getComputedTextLength() / n;
+    }
+    function tick(now) {
+      if (!seg) measure();
+      var dt = last === null ? 0 : Math.min(0.1, (now - last) / 1000); last = now;
+      x = (x + 40 * dt) % (seg || 1);
+      tp.setAttribute('startOffset', String(-Math.round(x * 10) / 10));
+      requestAnimationFrame(tick);
+    }
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () { measure(); requestAnimationFrame(tick); });
+  }
+
+  // phone menu
+  var mb = document.querySelector('.menu-btn'), pop = document.getElementById('menu-pop');
+  mb.addEventListener('click', function (e) { e.stopPropagation(); var o = pop.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
+  document.addEventListener('click', function () { pop.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); });
+
+  // box count (preview only)
+  var count = 0, out = document.getElementById('box-count');
+  document.querySelectorAll('.js-add').forEach(function (b) {
+    b.addEventListener('click', function () { count++; out.textContent = count; });
+  });
+
+  // newsletter (preview only)
+  document.getElementById('sub-form').addEventListener('submit', function (e) {
+    e.preventDefault(); document.getElementById('sub-ok').style.display = 'block';
+  });
+})();
+</script>
+</body>
+</html>
