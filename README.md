@@ -70,10 +70,13 @@ Edits here do not touch the original repo or its live page.
 - Pull new work from the original: `git fetch upstream && git merge upstream/main`
 - Send a change back to the original: open a pull request from this repo to `gapdigital-dev/memo-2027`.
 
-## Homepage New (clone of design E)
+## Homepage New (design E, Memo's own file)
 
 - Live: https://memo2027.gapdigital.co/homepage-new/
-- Rebuilt by hand from Nuwan's claude.ai design "E · Agency look + Memo sections" (desktop and phone views). Folder: `homepage-new/` (own HTML, images in `homepage-new/img/`, Edu-camera font file).
-- Change from the reference: a white fill sits under the yellow ribbon, so the hero photo no longer shows below the ribbon ends.
-- Hero photo: the reference's checkerboard photo was not available, so the page uses Memo's own mini-cakes-on-checked-table photo (memocakery.co.nz, 2024/12/memo-cake.jpg). Swap `homepage-new/img/hero.jpg` to change it.
-- Page is `noindex`. "Add to box" and the email form are preview only.
+- Built from Memo's file "Memo-homepage-option-E.html" (sent 7 Dec 2026), used as is: same layout, photos, text and new-flavour switcher.
+- Our changes: white fill under the yellow ribbon (the hero photo no longer shows below the ribbon ends); phone Menu button opens a small menu; "Your box" no longer wraps on phones; noindex and page title added.
+
+## Saved versions (do not edit)
+
+- Animated-map homepage (free-delivery map with moving red line, postcode checker): https://memo2027.gapdigital.co/saved/map-homepage/ (git tag `map-homepage-2026-12-05`, commit 8132dae). Same page as the site root as of 7 Dec 2026.
+- First design E rebuild (our hand-built version, sent to the client on 5 Dec): https://memo2027.gapdigital.co/saved/homepage-new-v1/ (git tag `homepage-new-v1-2026-12-05`, commit 9480674).
