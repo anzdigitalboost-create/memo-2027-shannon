@@ -9,9 +9,9 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <link rel="icon" href="https://memocakery.co.nz/wp-content/uploads/2023/08/cropped-Memo-Favicon-32x32.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="../assets/memo-base.css?v=202612071551">
-<link rel="stylesheet" href="../assets/shop.css?v=202612071551">
-<link rel="stylesheet" href="../assets/nav.css?v=202612071551">
+<link rel="stylesheet" href="../assets/memo-base.css?v=202612072301">
+<link rel="stylesheet" href="../assets/shop.css?v=202612072301">
+<link rel="stylesheet" href="../assets/nav.css?v=202612072301">
 <script>(function(){var k='memo-plus',v=new URLSearchParams(location.search).get('plus');if(v!==null){v=['outline','ink'].indexOf(v)>-1?v:'';sessionStorage.setItem(k,v)}else v=sessionStorage.getItem(k)||'';if(v)document.documentElement.classList.add('plus-'+v)})();</script>
 </head>
 <body>
@@ -35,21 +35,25 @@
     </section>
 
     <div class="c-bar">
-      <div class="e-wrap c-bar-in">
-        <div class="chips" role="group" aria-label="Filter cakes" id="chips"></div>
-        <label class="c-sort">Sort
+      <div class="e-wrap">
+        <div class="chips" role="group" aria-label="Shop by" id="chips"></div>
+        <div class="chips sub" role="group" aria-label="Diet" id="diets" hidden></div>
+      </div>
+    </div>
+
+    <section class="e-wrap">
+      <div class="c-tools">
+        <p class="c-count" id="count" aria-live="polite"></p>
+        <label class="c-sort">Sort by
           <select id="sort">
             <option value="featured">Featured</option>
+            <option value="rating">Best rated</option>
             <option value="new">Newest</option>
             <option value="low">Price, low to high</option>
             <option value="high">Price, high to low</option>
           </select>
         </label>
       </div>
-    </div>
-
-    <section class="e-wrap">
-      <p class="c-count" id="count" aria-live="polite"></p>
       <div class="c-grid" id="grid"></div>
       <div class="c-empty" id="empty" hidden>No cakes match that yet. <button type="button" id="reset">See all cakes</button></div>
     </section>
@@ -85,18 +89,20 @@
   <div class="e-toast" id="toast" role="status" hidden></div>
 </div>
 
-<script src="../assets/products.js?v=202612071551"></script>
+<script src="../assets/products.js?v=202612072301"></script>
 <script>
 (function () {
   var q = new URLSearchParams(location.search);
-  var state = { col: q.get('c') || 'all', diet: MEMO_DIET_SHORT[q.get('diet')] || q.get('diet') || '', sort: 'featured' };
-  if (!MEMO_COLS[state.col]) state.col = 'all';
-  if (state.diet && !MEMO_DIETS[state.diet]) state.diet = '';
-  var grid = document.getElementById('grid'), chips = document.getElementById('chips');
+  var TAG = {}; MEMO_TAGS.forEach(function (t) { TAG[t[0]] = t; });
+  var diet0 = MEMO_DIET_SHORT[q.get('diet')] || q.get('diet') || '';
+  var state = { tag: q.get('c') || (diet0 ? 'dietary' : 'all'), diet: diet0, sort: 'featured' };
+  if (!TAG[state.tag]) state.tag = 'all';
+  if (state.tag !== 'dietary' || !MEMO_DIETS[state.diet]) state.diet = '';
+  var grid = document.getElementById('grid'), chips = document.getElementById('chips'), diets = document.getElementById('diets');
   var DIET_SHORT = { vegan: 'VG', 'gluten-free': 'GF', 'dairy-free': 'DF', 'egg-free': 'EF' };
 
-  function chip(label, pressed, cls, on) {
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'chip' + (cls ? ' ' + cls : '');
+  function chip(label, pressed, on) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'chip';
     b.textContent = label; b.setAttribute('aria-pressed', pressed); b.onclick = on; return b;
   }
   function card(p) {
@@ -112,36 +118,44 @@
   }
   function render() {
     chips.innerHTML = '';
-    Object.keys(MEMO_COLS).forEach(function (k) { chips.appendChild(chip(MEMO_COLS[k], state.col === k, '', function () { state.col = k; sync(); })); });
-    var sep = document.createElement('span'); sep.className = 'chip-sep'; chips.appendChild(sep);
-    Object.keys(MEMO_DIETS).forEach(function (k) { chips.appendChild(chip(MEMO_DIETS[k], state.diet === k, 'diet', function () { state.diet = state.diet === k ? '' : k; sync(); })); });
+    MEMO_TAGS.forEach(function (t) {
+      chips.appendChild(chip(t[1], state.tag === t[0], function () { state.tag = t[0]; state.diet = ''; sync(); }));
+    });
+    diets.hidden = state.tag !== 'dietary'; diets.innerHTML = '';
+    if (state.tag === 'dietary') {
+      diets.appendChild(chip('All dietary', !state.diet, function () { state.diet = ''; sync(); }));
+      Object.keys(MEMO_DIETS).forEach(function (k) { diets.appendChild(chip(MEMO_DIETS[k], state.diet === k, function () { state.diet = k; sync(); })); });
+    }
+    var on = chips.querySelector('[aria-pressed="true"]');
+    if (on && chips.scrollWidth > chips.clientWidth) chips.scrollLeft = on.offsetLeft - 20;
 
     var list = MEMO_PRODUCTS.filter(function (p) {
-      return (state.col === 'all' || p.col === state.col) && (!state.diet || p.tags.indexOf(state.diet) > -1);
+      return TAG[state.tag][2](p) && (!state.diet || p.tags.indexOf(state.diet) > -1);
     });
     if (state.sort === 'low') list.sort(function (a, b) { return a.sizes[0][2] - b.sizes[0][2]; });
     if (state.sort === 'high') list.sort(function (a, b) { return b.sizes[0][2] - a.sizes[0][2]; });
+    if (state.sort === 'rating') list.sort(function (a, b) { return (b.rating || 0) * Math.min(b.reviews || 0, 20) - (a.rating || 0) * Math.min(a.reviews || 0, 20); });
     if (state.sort === 'new') list.sort(function (a, b) { return (b.tags.indexOf('new') > -1) - (a.tags.indexOf('new') > -1); });
     grid.innerHTML = list.map(card).join('');
     document.getElementById('empty').hidden = list.length > 0;
 
-    var title = state.diet ? MEMO_DIETS[state.diet] + (state.col === 'all' ? ' cakes' : ' · ' + MEMO_COLS[state.col]) : MEMO_COLS[state.col];
+    var title = state.diet ? MEMO_DIETS[state.diet] + ' cakes' : (state.tag === 'all' ? 'All cakes' : TAG[state.tag][1]);
     document.getElementById('c-title').textContent = title.toUpperCase();
     document.getElementById('crumb').textContent = title;
     document.getElementById('count').textContent = list.length + (list.length === 1 ? ' cake' : ' cakes');
-    var copy = MEMO_COL_COPY[state.col];
+    var copy = MEMO_COL_COPY[state.tag];
     document.getElementById('c-intro').textContent = state.diet ? MEMO_DIET_COPY[state.diet] : copy[1];
-    document.title = state.diet ? title + ' | Memo Cakery, Auckland' : copy[0];
+    document.title = state.diet ? title + ' in Auckland | Memo Cakery' : copy[0];
   }
   function sync() {
     var u = new URLSearchParams();
-    if (state.col !== 'all') u.set('c', state.col);
+    if (state.tag !== 'all') u.set('c', state.tag);
     if (state.diet) u.set('diet', state.diet);
     history.replaceState(null, '', location.pathname + (u.toString() ? '?' + u : ''));
     render();
   }
   document.getElementById('sort').onchange = function () { state.sort = this.value; render(); };
-  document.getElementById('reset').onclick = function () { state.col = 'all'; state.diet = ''; sync(); };
+  document.getElementById('reset').onclick = function () { state.tag = 'all'; state.diet = ''; sync(); };
   grid.addEventListener('click', function (e) {
     var b = e.target.closest('.e-add'); if (!b) return;
     var p = MEMO_PRODUCTS.filter(function (x) { return x.id === b.dataset.id; })[0];

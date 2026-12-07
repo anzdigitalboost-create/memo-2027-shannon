@@ -100,6 +100,29 @@ var MEMO_DIET_COPY = {
   'dairy-free': 'Cakes made without dairy.',
   'egg-free': 'Cakes made without egg.'
 };
+/* shop filter tags, same set as the tag row on memocakery.co.nz/shop (Best Seller, Dietary Cakes, Chocolate Based,
+   Fruit Based, Mini Cakes, Shop All) plus our two collections. One tag at a time; Dietary opens a second row. */
+var MEMO_FLAVOUR = {
+  chocolate: ['pistachio-knafeh', 'dark-chocolate-almond', 'chocolate-berry', 'opera', 'cookies-and-cream-cheesecake'],
+  fruit: ['matcha-yuzu', 'matcha-yuzu-mini', 'sesame-passionfruit', 'lychee-strawberry', 'lychee-strawberry-mini', 'mango-oat-milk', 'biscoff-mango-cheesecake']
+};
+MEMO_PRODUCTS.forEach(function (p) {
+  Object.keys(MEMO_FLAVOUR).forEach(function (t) { if (MEMO_FLAVOUR[t].indexOf(p.id) > -1) p.tags.push(t); });
+});
+var MEMO_TAGS = [
+  ['all', 'Shop all', function () { return true; }],
+  ['bestseller', 'Best sellers', function (p) { return p.tags.indexOf('bestseller') > -1; }],
+  ['core', 'Core flavours', function (p) { return p.col === 'core'; }],
+  ['seasonal', 'Seasonal specials', function (p) { return p.col === 'seasonal'; }],
+  ['mini', 'Mini cakes', function (p) { return p.col === 'mini'; }],
+  ['dietary', 'Dietary cakes', function (p) { return p.tags.some(function (t) { return MEMO_DIETS[t]; }); }],
+  ['chocolate', 'Chocolate based', function (p) { return p.tags.indexOf('chocolate') > -1; }],
+  ['fruit', 'Fruit based', function (p) { return p.tags.indexOf('fruit') > -1; }]
+];
+MEMO_COL_COPY.bestseller = ['Best Selling Cakes in Auckland | Memo Cakery', 'The cakes Auckland orders most. A safe pick for birthdays and any gathering.'];
+MEMO_COL_COPY.dietary = ['Vegan, Gluten Free and Dairy Free Cakes in Auckland | Memo Cakery', 'Cakes made without dairy, egg or gluten. Pick a diet below to narrow it down. Our kitchen also handles allergens, so message us about severe allergies.'];
+MEMO_COL_COPY.chocolate = ['Chocolate Cakes in Auckland | Memo Cakery', 'Rich, chocolate-based cakes, from dark chocolate almond to pistachio knafeh.'];
+MEMO_COL_COPY.fruit = ['Fruit Cakes in Auckland | Memo Cakery', 'Light, fresh cakes built around fruit: yuzu, passionfruit, lychee, strawberry and mango.'];
 /* FAQ: the live site's FAQ, with the delivery answer changed now that free delivery has ended (confirm with Memo) */
 var MEMO_FAQ = [
   ['How far in advance should I order?', '24 hours in general, and that is what the website ordering is built on. Missed the cut-off? Call us or message us on Instagram and we will try our best to help.'],

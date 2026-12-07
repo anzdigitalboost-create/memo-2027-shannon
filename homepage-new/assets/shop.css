@@ -14,14 +14,20 @@ body{margin:0}
 .c-hero h1{font-size:clamp(48px,6vw,84px)}
 .c-hero p{margin:14px 0 0;max-width:52ch;color:var(--grey);font-size:18px}
 .c-bar{position:sticky;top:0;z-index:4;background:#fff;border-bottom:1px solid rgba(14,15,12,.08)}
-.c-bar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
-.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:14px 2px}
+.chips.sub{padding:0 2px 14px;gap:6px}
+.chips.sub .chip{min-height:34px;padding:0 14px;font-size:13.5px;font-weight:500}
+.chips.sub .chip[aria-pressed="true"]{background:var(--red);border-color:var(--red)}
+.chips[hidden]{display:none}
+/* phones: the row scrolls sideways, so fade the right edge to show there is more */
+@media (max-width:900px){.chips{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}}
+.c-tools{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:28px 0 20px}
+.c-tools .c-count{margin:0}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(14,15,12,.14);background:#fff;font:600 14px Geist,sans-serif;color:var(--ink);cursor:pointer;white-space:nowrap}
 .chip:hover{border-color:var(--ink)}
 .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-.chip.diet[aria-pressed="true"]{background:var(--red);border-color:var(--red)}
-.chip-sep{flex:none;width:1px;background:rgba(14,15,12,.14);margin:6px 4px}
+@media (max-width:1180px){.chips{gap:6px}.chip{padding:0 12px;font-size:13.5px}}
 .c-sort{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--grey);white-space:nowrap}
 .c-sort select{min-height:40px;border-radius:999px;border:1.5px solid rgba(14,15,12,.14);padding:0 14px;font:600 14px Geist,sans-serif;background:#fff;color:var(--ink)}
 .c-count{font-size:15px;color:var(--grey);margin:28px 0 20px}
@@ -87,9 +93,10 @@ body{margin:0}
 
 @media (max-width:900px){
   .c-hero{padding:36px 0 40px}
-  .c-bar-in{flex-direction:column;align-items:stretch;gap:10px;padding:12px 0}
-  .chips{margin:0 -20px;padding:2px 20px}
-  .c-sort{justify-content:space-between}
+  .chips{margin:0 -20px;padding:12px 20px}
+  .chips.sub{padding:0 20px 12px}
+  .c-tools{margin:20px 0 16px}
+  .c-sort select{padding:0 10px}
   .c-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px;padding-bottom:64px}
   .c-help-in{grid-template-columns:1fr;gap:20px;padding:40px 0}
   .p-grid{grid-template-columns:1fr;gap:28px;padding:12px 0 64px}
