@@ -76,6 +76,15 @@ Edits here do not touch the original repo or its live page.
 - Built from Memo's file "Memo-homepage-option-E.html" (sent 7 Dec 2026), used as is: same layout, photos, text and new-flavour switcher.
 - Our changes: white fill under the yellow ribbon (the hero photo no longer shows below the ribbon ends); phone Menu button opens a small menu; "Your box" no longer wraps on phones; noindex and page title added.
 
+## Collection and product pages (design drafts for Shopify)
+
+- Collection: https://memo2027.gapdigital.co/homepage-new/shop/ (filters `?c=core|seasonal|mini`, `?diet=vegan|gluten-free|dairy-free|egg-free` or VG/GF/DF/EF).
+- Product: https://memo2027.gapdigital.co/homepage-new/product/?p=ube-cream-cheese (any id from `homepage-new/assets/products.js`).
+- Same look as design E (shared CSS in `homepage-new/assets/memo-base.css`, extra in `shop.css`), kept plain like a Shopify theme.
+- Product data in `assets/products.js`: components and sizes copied from memocakery.co.nz (Dec 2026). Short descriptions are draft copy, prices and missing allergens to confirm with Memo. In Shopify these become tags (new, bestseller, diets), collections, variants and metafields.
+- "Add to box" only counts and shows a toast; there is no real cart here.
+- Footer "SIMPLE DONE RIGHT." pill fixed to stay on one line; homepage section side padding fixed on phones.
+
 ## Saved versions (do not edit)
 
 - Animated-map homepage (free-delivery map with moving red line, postcode checker): https://memo2027.gapdigital.co/saved/map-homepage/ (git tag `map-homepage-2026-12-05`, commit 8132dae). Same page as the site root as of 7 Dec 2026.

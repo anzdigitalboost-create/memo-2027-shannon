@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All Cakes | Memo Cakery, Auckland</title>
+<meta name="description" content="Every Memo cake in one place: core flavours, seasonal specials and mini cakes. Pick up in Newmarket or have it delivered across Auckland.">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<link rel="icon" href="https://memocakery.co.nz/wp-content/uploads/2023/08/cropped-Memo-Favicon-32x32.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/memo-base.css">
+<link rel="stylesheet" href="../assets/shop.css">
+</head>
+<body>
+<div class="e">
+  <header class="e-head solid">
+    <nav class="e-wrap e-nav" aria-label="Main">
+      <div class="e-nav-l"><a href="#" class="e-burger" aria-label="Open menu">Menu</a><a href="./">Shop cakes</a><a href="../#e-how">How it works</a><a href="../#e-faq">Help</a></div>
+      <a href="../" class="e-logo" aria-label="Memo Cakery home"><span>MEMO</span></a>
+      <div class="e-nav-r"><a href="tel:0225839000" class="e-call">022 583 9000</a><a href="#" class="e-box">Your box · <span class="js-count">0</span></a></div>
+    </nav>
+  </header>
+  <nav class="gd-menu" id="gd-menu" aria-label="Menu"><a href="./">Shop cakes</a><a href="../#e-how">How it works</a><a href="../#e-get">Pickup and delivery</a><a href="../#e-faq">Help</a><a href="tel:0225839000">022 583 9000</a></nav>
+
+  <main>
+    <section class="c-hero">
+      <div class="e-wrap">
+        <div class="crumbs" style="padding: 0 0 18px"><a href="../">Home</a><span>/</span><span id="crumb">All cakes</span></div>
+        <h1 class="e-disp" id="c-title">ALL CAKES</h1>
+        <p id="c-intro">Every cake is made to order in our Newmarket kitchen. Order by midday for tomorrow, then choose pickup or delivery at checkout.</p>
+      </div>
+    </section>
+
+    <div class="c-bar">
+      <div class="e-wrap c-bar-in">
+        <div class="chips" role="group" aria-label="Filter cakes" id="chips"></div>
+        <label class="c-sort">Sort
+          <select id="sort">
+            <option value="featured">Featured</option>
+            <option value="new">Newest</option>
+            <option value="low">Price, low to high</option>
+            <option value="high">Price, high to low</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <section class="e-wrap">
+      <p class="c-count" id="count" aria-live="polite"></p>
+      <div class="c-grid" id="grid"></div>
+      <div class="c-empty" id="empty" hidden>No cakes match that yet. <button type="button" id="reset">See all cakes</button></div>
+    </section>
+
+    <section class="c-help">
+      <div class="e-wrap c-help-in">
+        <div><b>Order today, ready tomorrow</b><p>Choose a flavour and size, add a message, then pick the day at checkout.</p></div>
+        <div><b>Pickup or delivery</b><p>Free pickup from 143 Carlton Gore Road, Newmarket. Delivery across Auckland, priced at checkout.</p></div>
+        <div><b>Allergies</b><p>Our kitchen also handles nuts, gluten, dairy and egg. Message us before you order and we'll help.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="e-foot">
+    <div class="e-wrap e-foot-grid">
+      <div class="e-foot-brand">
+        <span class="e-disp" style="font-size: 48px; color: var(--red)">MEMO</span>
+        <p class="e-disp" style="font-size: 26px; margin: 22px 0 10px">DID YOU GET THE MEMO?</p>
+        <span class="e-disp e-foot-pill">SIMPLE DONE RIGHT.</span>
+      </div>
+      <div><b>Shop</b><a href="./">All cakes</a><a href="./?c=core">Core flavours</a><a href="./?c=seasonal">Seasonal specials</a><a href="./?c=mini">Mini cakes</a></div>
+      <div><b>Help</b><a href="../#e-how">How it works</a><a href="../#e-faq">FAQ</a><a href="../#e-get">Pickup and delivery</a><a href="https://memocakery.co.nz/about-us/">About us</a></div>
+      <div><b>Follow</b><a href="https://www.instagram.com/memocakery">Instagram</a><a href="https://www.facebook.com/memocakery">Facebook</a></div>
+      <div><b>Talk to us</b><a href="tel:0225839000">022 583 9000</a><a href="mailto:info@memocakery.co.nz">info@memocakery.co.nz</a><span class="e-foot-addr">143 Carlton Gore Road, Newmarket</span></div>
+    </div>
+    <div class="e-wrap"><div class="e-foot-base"><span>© 2027 Memo Cakery</span><span>Pickup in Newmarket · Delivery across Auckland</span></div></div>
+  </footer>
+  <div class="e-toast" id="toast" role="status" hidden></div>
+</div>
+
+<script src="../assets/products.js"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var state = { col: q.get('c') || 'all', diet: MEMO_DIET_SHORT[q.get('diet')] || q.get('diet') || '', sort: 'featured' };
+  if (!MEMO_COLS[state.col]) state.col = 'all';
+  if (state.diet && !MEMO_DIETS[state.diet]) state.diet = '';
+  var grid = document.getElementById('grid'), chips = document.getElementById('chips');
+  var DIET_SHORT = { vegan: 'VG', 'gluten-free': 'GF', 'dairy-free': 'DF', 'egg-free': 'EF' };
+
+  function chip(label, pressed, cls, on) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'chip' + (cls ? ' ' + cls : '');
+    b.textContent = label; b.setAttribute('aria-pressed', pressed); b.onclick = on; return b;
+  }
+  function card(p) {
+    var tags = (p.tags.indexOf('new') > -1 ? '<span class="e-tag new">New</span>' : '') + (p.tags.indexOf('bestseller') > -1 ? '<span class="e-tag">Bestseller</span>' : '');
+    var diets = p.tags.filter(function (t) { return DIET_SHORT[t]; }).map(function (t) { return '<span title="' + MEMO_DIETS[t] + '">' + MEMO_DIETS[t] + '</span>'; }).join('');
+    var url = '../product/?p=' + p.id;
+    var rate = p.rating ? '<span class="e-rate"><span class="e-star">★</span> ' + p.rating + ' · ' + p.reviews + ' reviews</span>' : '';
+    return '<div class="e-card">' +
+      '<a href="' + url + '" class="e-card-img"><img src="../assets/img/' + p.id + '.jpg" alt="' + p.name + '" loading="lazy">' + tags + '</a>' +
+      '<a href="' + url + '" style="text-decoration:none"><b>' + p.name + '</b></a>' + rate +
+      (diets ? '<span class="diet-dots">' + diets + '</span>' : '') +
+      '<span class="e-card-row"><span class="e-price">' + memoPrice(p) + '</span><button class="e-add" type="button" data-id="' + p.id + '">Add to box</button></span></div>';
+  }
+  function render() {
+    chips.innerHTML = '';
+    Object.keys(MEMO_COLS).forEach(function (k) { chips.appendChild(chip(MEMO_COLS[k], state.col === k, '', function () { state.col = k; sync(); })); });
+    var sep = document.createElement('span'); sep.className = 'chip-sep'; chips.appendChild(sep);
+    Object.keys(MEMO_DIETS).forEach(function (k) { chips.appendChild(chip(MEMO_DIETS[k], state.diet === k, 'diet', function () { state.diet = state.diet === k ? '' : k; sync(); })); });
+
+    var list = MEMO_PRODUCTS.filter(function (p) {
+      return (state.col === 'all' || p.col === state.col) && (!state.diet || p.tags.indexOf(state.diet) > -1);
+    });
+    if (state.sort === 'low') list.sort(function (a, b) { return a.sizes[0][2] - b.sizes[0][2]; });
+    if (state.sort === 'high') list.sort(function (a, b) { return b.sizes[0][2] - a.sizes[0][2]; });
+    if (state.sort === 'new') list.sort(function (a, b) { return (b.tags.indexOf('new') > -1) - (a.tags.indexOf('new') > -1); });
+    grid.innerHTML = list.map(card).join('');
+    document.getElementById('empty').hidden = list.length > 0;
+
+    var title = state.diet ? MEMO_DIETS[state.diet] + (state.col === 'all' ? ' cakes' : ' · ' + MEMO_COLS[state.col]) : MEMO_COLS[state.col];
+    document.getElementById('c-title').textContent = title.toUpperCase();
+    document.getElementById('crumb').textContent = title;
+    document.getElementById('count').textContent = list.length + (list.length === 1 ? ' cake' : ' cakes');
+    document.title = title + ' | Memo Cakery, Auckland';
+  }
+  function sync() {
+    var u = new URLSearchParams();
+    if (state.col !== 'all') u.set('c', state.col);
+    if (state.diet) u.set('diet', state.diet);
+    history.replaceState(null, '', location.pathname + (u.toString() ? '?' + u : ''));
+    render();
+  }
+  document.getElementById('sort').onchange = function () { state.sort = this.value; render(); };
+  document.getElementById('reset').onclick = function () { state.col = 'all'; state.diet = ''; sync(); };
+  grid.addEventListener('click', function (e) {
+    var b = e.target.closest('.e-add'); if (!b) return;
+    var p = MEMO_PRODUCTS.filter(function (x) { return x.id === b.dataset.id; })[0];
+    memoBox.add(p.name + ' (' + p.sizes[0][0].toLowerCase() + ')');
+  });
+  render();
+})();
+</script>
+</body>
+</html>
