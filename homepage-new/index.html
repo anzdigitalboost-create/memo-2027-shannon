@@ -182,18 +182,19 @@
 .gd-menu.open{display:flex}.gd-menu a{padding:12px 16px;border-radius:12px;color:#0E0F0C;text-decoration:none}.gd-menu a:hover{background:#F5EEE8}
 @media (max-width:400px){.e-nav a{padding:0 13px;font-size:14px}.e-logo{padding:6px 14px!important}.e-logo span{font-size:22px}}
 </style>
+<link rel="stylesheet" href="assets/nav.css">
 </head>
 <body>
 <!-- Memo Cakery homepage, option E. A design for the agency to build from: open in any browser. Resize the window to see the phone layout. -->
 <div id="app"></div>
-<nav class="gd-menu" id="gd-menu" aria-label="Menu"><a href="shop/">Shop cakes</a><a href="#e-how">How it works</a><a href="#e-get">Pickup and delivery</a><a href="#e-faq">Help</a><a href="tel:0225839000">022 583 9000</a></nav>
+<nav class="gd-menu" id="gd-menu" aria-label="Menu"><a href="shop/">Shop all</a><details><summary>Core flavours</summary><div class="gd-sub"><a href="product/?p=ube-cream-cheese">Ube Cream Cheese</a><a href="product/?p=matcha-yuzu">Matcha Yuzu</a><a href="product/?p=tiramisu">Tiramisu</a><a href="product/?p=dark-chocolate-almond">Dark Chocolate Almond</a><a href="product/?p=pistachio-knafeh">Pistachio Knafeh Chocolate</a><a class="dd-all" href="shop/?c=core">All core flavours</a></div></details><details><summary>Seasonal specials</summary><div class="gd-sub"><a href="product/?p=kaya-toast-cakewich">Kaya Toast Cakewich</a><a href="product/?p=vanilla-creme-brulee">Vanilla Creme Brulee</a><a href="product/?p=sesame-passionfruit">Sesame Passionfruit</a><a href="product/?p=lychee-strawberry">Lychee Strawberry</a><a href="product/?p=cookies-and-cream-cheesecake">Cookies and Cream Cheesecake</a><a href="product/?p=mango-oat-milk">Mango Oat Milk (Dairy Free)</a><a href="product/?p=biscoff-mango-cheesecake">Biscoff Mango Cheesecake (Egg Free)</a><a href="product/?p=opera">Opera (Gluten Free)</a><a href="product/?p=carrot-cheesecake">Carrot Cake Cheesecake (Vegan)</a><a href="product/?p=chocolate-berry">Chocolate Berry Cake (Vegan)</a><a class="dd-all" href="shop/?c=seasonal">All seasonal specials</a></div></details><details><summary>Mini cakes</summary><div class="gd-sub"><a href="product/?p=matcha-yuzu-mini">Matcha Yuzu Mini</a><a href="product/?p=ube-cream-cheese-mini">Ube Cream Cheese Mini</a><a href="product/?p=tiramisu-mini">Tiramisu Mini</a><a href="product/?p=lychee-strawberry-mini">Lychee Strawberry Mini</a><a class="dd-all" href="shop/?c=mini">All mini cakes</a></div></details><details><summary>Useful info</summary><div class="gd-sub"><a href="shop/?diet=gluten-free">Gluten free cakes</a><a href="shop/?diet=vegan">Vegan cakes</a><a href="https://memocakery.co.nz/cake-delivery-auckland/">Cake delivery</a><a href="https://memocakery.co.nz/birthday-cakes-auckland/">Birthday cakes</a></div></details><hr><a href="https://memocakery.co.nz/about-us/">About us</a><a href="https://memocakery.co.nz/contact-us/">Contact us</a><a href="https://memocakery.co.nz/c/flavor-archive/">Flavour archive</a><a class="gd-tel" href="tel:0225839000">022 583 9000</a></nav>
 <template id="tpl">
 <div class="e">
   <header class="e-head">
     <nav class="e-wrap e-nav" aria-label="Main">
-      <div class="e-nav-l"><a href="#" class="e-burger" aria-label="Open menu">Menu</a><a href="shop/">Shop cakes</a><a href="#e-how">How it works</a><a href="#e-faq">Help</a></div>
+      <div class="e-nav-l"><a href="#" class="e-burger" aria-label="Open menu" aria-expanded="false" aria-controls="gd-menu">Menu</a><a href="shop/">Shop all</a><div class="nav-dd"><a href="shop/?c=core">Core flavours</a><div class="dd"><div class="dd-in"><a href="product/?p=ube-cream-cheese">Ube Cream Cheese</a><a href="product/?p=matcha-yuzu">Matcha Yuzu</a><a href="product/?p=tiramisu">Tiramisu</a><a href="product/?p=dark-chocolate-almond">Dark Chocolate Almond</a><a href="product/?p=pistachio-knafeh">Pistachio Knafeh Chocolate</a><a class="dd-all" href="shop/?c=core">All core flavours</a></div></div></div><div class="nav-dd"><a href="shop/?c=seasonal">Seasonal specials</a><div class="dd"><div class="dd-in"><a href="product/?p=kaya-toast-cakewich">Kaya Toast Cakewich</a><a href="product/?p=vanilla-creme-brulee">Vanilla Creme Brulee</a><a href="product/?p=sesame-passionfruit">Sesame Passionfruit</a><a href="product/?p=lychee-strawberry">Lychee Strawberry</a><a href="product/?p=cookies-and-cream-cheesecake">Cookies and Cream Cheesecake</a><a href="product/?p=mango-oat-milk">Mango Oat Milk (Dairy Free)</a><a href="product/?p=biscoff-mango-cheesecake">Biscoff Mango Cheesecake (Egg Free)</a><a href="product/?p=opera">Opera (Gluten Free)</a><a href="product/?p=carrot-cheesecake">Carrot Cake Cheesecake (Vegan)</a><a href="product/?p=chocolate-berry">Chocolate Berry Cake (Vegan)</a><a class="dd-all" href="shop/?c=seasonal">All seasonal specials</a></div></div></div><div class="nav-dd"><a href="shop/?c=mini">Mini cakes</a><div class="dd"><div class="dd-in"><a href="product/?p=matcha-yuzu-mini">Matcha Yuzu Mini</a><a href="product/?p=ube-cream-cheese-mini">Ube Cream Cheese Mini</a><a href="product/?p=tiramisu-mini">Tiramisu Mini</a><a href="product/?p=lychee-strawberry-mini">Lychee Strawberry Mini</a><a class="dd-all" href="shop/?c=mini">All mini cakes</a></div></div></div></div>
       <a href="#e-top" class="e-logo" aria-label="Memo Cakery home"><span>MEMO</span></a>
-      <div class="e-nav-r"><a href="tel:0225839000" class="e-call">022 583 9000</a><a href="#" class="e-box">Your box · {{count}}</a></div>
+      <div class="e-nav-r"><a href="https://memocakery.co.nz/about-us/" class="e-call">About us</a><a href="https://memocakery.co.nz/contact-us/" class="e-call">Contact us</a><a href="#" class="e-box">Your box · {{count}}</a></div>
     </nav>
   </header>
 
@@ -255,7 +256,7 @@
           <a href="product/?p={{c.slug}}" class="e-card-img"><img src="{{c.img}}" alt="{{c.name}}"><span class="e-tag">Bestseller</span></a>
           <a href="product/?p={{c.slug}}" style="text-decoration: none"><b>{{c.name}}</b></a>
           <span class="e-rate"><span class="e-star">★</span> {{c.rating}} · {{c.reviews}} reviews</span>
-          <span class="e-card-row"><span class="e-price">{{c.price}}</span><button class="e-add" onClick="{{c.add}}">Add to box</button></span>
+          <span class="e-card-row"><span class="e-price">{{c.price}}</span><button class="e-add e-plus" onClick="{{c.add}}" aria-label="Add {{c.name}} to box" title="Add to box">+</button></span>
         </div>
       </sc-for>
     </div>
@@ -341,12 +342,12 @@
         <p class="e-disp" style="font-size: 26px; margin: 22px 0 10px">DID YOU GET THE MEMO?</p>
         <span class="e-disp e-foot-pill">SIMPLE DONE RIGHT.</span>
       </div>
-      <div><b>Shop</b><a href="shop/">All cakes</a><a href="shop/?c=core">Core flavours</a><a href="shop/?c=seasonal">Seasonal specials</a><a href="shop/?c=mini">Mini cakes</a></div>
-      <div><b>Help</b><a href="#e-how">How it works</a><a href="#e-faq">FAQ</a><a href="#e-get">Pickup and delivery</a><a href="https://memocakery.co.nz/about-us/">About us</a></div>
-      <div><b>Follow</b><a href="https://www.instagram.com/memocakery">Instagram</a><a href="https://www.facebook.com/memocakery">Facebook</a></div>
-      <div><b>Talk to us</b><a href="tel:0225839000">022 583 9000</a><a href="mailto:info@memocakery.co.nz">info@memocakery.co.nz</a><span class="e-foot-addr">143 Carlton Gore Road, Newmarket</span></div>
+      <div><b>Shop</b><a href="shop/">Shop all</a><a href="shop/?c=core">Core flavours</a><a href="shop/?c=seasonal">Seasonal specials</a><a href="shop/?c=mini">Mini cakes</a><a href="https://memocakery.co.nz/c/flavor-archive/">Flavour archive</a></div>
+      <div><b>Useful info</b><a href="shop/?diet=gluten-free">Gluten free cakes</a><a href="shop/?diet=vegan">Vegan cakes</a><a href="https://memocakery.co.nz/cake-delivery-auckland/">Cake delivery</a><a href="https://memocakery.co.nz/birthday-cakes-auckland/">Birthday cakes</a><a href="https://memocakery.co.nz/blog/">Blog</a></div>
+      <div><b>Help</b><a href="#e-faq">FAQ</a><a href="https://memocakery.co.nz/click-and-collect">Click and collect</a><a href="https://memocakery.co.nz/shipping-delivery/">Shipping and delivery</a><a href="https://memocakery.co.nz/about-us/">About us</a><a href="https://memocakery.co.nz/contact-us/">Contact us</a></div>
+      <div><b>Talk to us</b><a href="tel:0225839000">022 583 9000</a><a href="mailto:info@memocakery.co.nz">info@memocakery.co.nz</a><a href="https://www.instagram.com/memocakery">Instagram</a><a href="https://www.facebook.com/memocakery">Facebook</a><span class="e-foot-addr">143 Carlton Gore Road, Newmarket (Gilli Cafe)</span></div>
     </div>
-    <div class="e-wrap"><div class="e-foot-base"><span>© 2027 Memo Cakery</span><span>Pickup in Newmarket · Delivery across Auckland</span></div></div>
+    <div class="e-wrap"><div class="e-foot-base"><span>© 2027 Memo Cakery</span><span class="e-foot-links"><a href="https://memocakery.co.nz/refund-policy/">Refund policy</a><a href="https://memocakery.co.nz/terms-conditions/">Terms and conditions</a><a href="https://memocakery.co.nz/privacy-and-data-policy/">Privacy</a><a href="https://memocakery.co.nz/loyalty-page/">Loyalty program</a></span></div></div>
   </footer>
   <sc-if value="{{toast}}" hint-placeholder-val="{{false}}"><div class="e-toast" role="status">{{toastText}}</div></sc-if>
 </div>
@@ -387,16 +388,19 @@ const NEWS = [
 const FIRSTS = [
   { id: 'matcha', slug: 'matcha-yuzu', name: 'Matcha Yuzu', price: 'from $85', from: 85, rating: 4.9, reviews: 49 },
   { id: 'pist', slug: 'pistachio-knafeh', name: 'Pistachio Knafeh Chocolate', price: 'from $75', from: 75, rating: 4.8, reviews: 45 },
-  { id: 'ube', slug: 'ube-cream-cheese', name: 'Ube Cream Cheese', price: 'from $85', from: 85, rating: 4.9, reviews: 49 },
+  { id: 'ube', slug: 'ube-cream-cheese', name: 'Ube Cream Cheese', price: 'from $85', from: 85, rating: 4.9, reviews: 51 },
   { id: 'choc', slug: 'dark-chocolate-almond', name: 'Dark Chocolate Almond', price: 'from $85', from: 85, rating: 4.9, reviews: 39 },
 ];
 const DIETS = [['Vegan', 'No animal products at all.', 'VG', '#B9D98C', ['carrot', 'berry']], ['Gluten free', 'Made without gluten ingredients.', 'GF', '#F2C230', ['opera']], ['Dairy free', 'No milk, butter or cream.', 'DF', '#FBE4E0', ['mango', 'carrot', 'berry']], ['Egg free', 'Made without eggs.', 'EF', '#F5EEE8', ['biscoff', 'carrot', 'berry']]];
 const FAQ = [
-  ['How far ahead should I order?', '24 hours in general, and that is what the website is built on. Missed the cut-off? Call or message us and we will try our best.'],
-  ['Do you deliver, and where?', 'Yes, across Auckland. Pop your address in at checkout and you will see the delivery fee before you pay. Weekdays 6pm to 10pm, weekends 10am to 2pm.'],
-  ['How does pickup work?', 'Our kitchen in Newmarket is shared with Gilli Cafe. Give the cafe team the name on your order and they will bring your cake out.'],
-  ['What sizes do the cakes come in?', 'Small serves 4, medium serves 8 and large serves 12. Some flavours come in a special 4 to 6 serve size.'],
-  ['Can you write a message on the cake?', 'Yes. Add it on the cake page and we will write it on the cake or on a board, depending on the size.'],
+  ['How far in advance should I order?', '24 hours in general, and that is what the website ordering is built on. Missed the cut-off? Call us or message us on Instagram and we will try our best to help.'],
+  ['Do you deliver, and which areas do you cover?', 'Yes, across Auckland. Put your address in at checkout and you will see the delivery fee before you pay.'],
+  ['When will my delivery arrive?', 'We deliver 6pm to 10pm on weekdays and 10am to 2pm on weekends, to avoid traffic and keep the cakes fresh and cool. Need a set time? Call, email or message us and we will do our best.'],
+  ['How does pickup work?', 'We share a commercial kitchen with Gilli Cafe in Newmarket, 143 Carlton Gore Road. Ask the cafe staff and give them the name on your order. They will bring your cake out.'],
+  ['What sizes do your cakes come in?', 'Round cakes come in small (5 inch, serves 4, some flavours only), medium (7 inch, serves 8) and large (9 inch, serves 12). Rectangular cakes are about 12 × 14 cm (special size) and 18 × 14 cm (medium).'],
+  ['Do you have a shop I can walk into?', 'Not yet. We are online only for now, but you can pick up from our kitchen in Newmarket.'],
+  ['Can I get a message on the cake?', 'Yes, as long as it is not too long. Longer messages can go on a card. Add it on the cake page or leave a note at checkout.'],
+  ['I need a cake today. Can you help?', 'Call 022 583 9000 or message us on Instagram and we will see what we can do.']
 ];
 class Component extends DCLogic {
   state = { faq: 0, cart: 0, toast: 0, last: '', nf: 0 };
@@ -407,7 +411,7 @@ class Component extends DCLogic {
       count: st.cart, toast: !!st.toast, toastText: 'Added ' + st.last + ' to your box',
       feat: NEWS[st.nf], addNew: add(NEWS[st.nf]), hasOthers: NEWS.length > 1,
       others: NEWS.map((n, i) => ({ ...n, pick: () => this.setState({ nf: i }) })).filter((n, i) => i !== st.nf),
-      firsts: FIRSTS.map((c) => ({ ...c, img: IMG[c.id], add: add(c) })),
+      firsts: FIRSTS.map((c) => ({ ...c, img: 'assets/img/p/' + c.slug + '-card.jpg', add: add(c) })),
       diets: DIETS.map(([name, d, short, color, ids]) => ({ name, d, short, color, cakes: ids.slice(0, 3).map((k) => IMG[k]), count: ids.length + (ids.length === 1 ? ' cake' : ' cakes') })),
       reviews: [
         { who: 'Bunny Radio', q: 'Absolutely loved our experience with Memo Cakery! They were so accommodating and helpful, especially considering I only placed my order over the phone the day before the birthday celebration.' },
@@ -421,7 +425,7 @@ class Component extends DCLogic {
 }
 
 __start(Component);
-document.addEventListener("click",function(e){var m=document.getElementById("gd-menu");if(e.target.closest(".e-burger")){e.preventDefault();m.classList.toggle("open");return}m.classList.remove("open")});
+document.addEventListener("click",function(e){var m=document.getElementById("gd-menu");var b=e.target.closest(".e-burger");if(b){e.preventDefault();b.setAttribute("aria-expanded",m.classList.toggle("open"));return}if(!e.target.closest("#gd-menu"))m.classList.remove("open")});
 </script>
 </body>
 </html>

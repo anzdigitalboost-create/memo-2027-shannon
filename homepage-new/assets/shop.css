@@ -106,3 +106,11 @@ body{margin:0}
 .e .e-wrap{padding-left:32px;padding-right:32px}
 .e-toast{width:max-content;max-width:calc(100vw - 32px);text-align:center;border-radius:20px}
 @media (max-width:900px){.e .e-wrap{padding-left:20px;padding-right:20px}}
+.c-grid .e-card-row,#more .e-card-row{flex-direction:row;align-items:center}
+.c-grid .e-card,#more .e-card{gap:8px}
+.c-grid .e-card b,#more .e-card b{font-size:17px}
+.e-faq .p-acc{margin-top:0}
+@media (max-width:900px){.e-add.e-plus{width:40px;height:40px;font-size:24px}}
+.p-size-extra{display:block;margin-top:8px;color:var(--grey);font-size:14px}
+.p-main img{transition:opacity .2s}
+.p-more{padding-top:24px}

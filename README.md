@@ -80,10 +80,12 @@ Edits here do not touch the original repo or its live page.
 
 - Collection: https://memo2027.gapdigital.co/homepage-new/shop/ (filters `?c=core|seasonal|mini`, `?diet=vegan|gluten-free|dairy-free|egg-free` or VG/GF/DF/EF).
 - Product: https://memo2027.gapdigital.co/homepage-new/product/?p=ube-cream-cheese (any id from `homepage-new/assets/products.js`).
-- Same look as design E (shared CSS in `homepage-new/assets/memo-base.css`, extra in `shop.css`), kept plain like a Shopify theme.
-- Product data in `assets/products.js`: components and sizes copied from memocakery.co.nz (Dec 2026). Short descriptions are draft copy, prices and missing allergens to confirm with Memo. In Shopify these become tags (new, bestseller, diets), collections, variants and metafields.
-- "Add to box" only counts and shows a toast; there is no real cart here.
-- Footer "SIMPLE DONE RIGHT." pill fixed to stay on one line; homepage section side padding fixed on phones.
+- Same look as design E (`assets/memo-base.css`), plus `shop.css` (collection and product) and `nav.css` (menu, footer, + buttons; shared by all three pages).
+- Products, collections, prices, sizes, components, allergens, ratings and photos all come from memocakery.co.nz (7 Dec 2026): 19 cakes (5 core, 10 seasonal, 4 mini). Photos are the full-size originals in `assets/img/p/` (`<id>-1..n.jpg`, plus `<id>-card.jpg` at 900px for cards).
+- Menu matches the live site: Shop all, Core flavours, Seasonal specials, Mini cakes (each with a dropdown of its cakes), About us, Contact us; the phone menu adds Useful info and Flavour archive.
+- FAQ: the live site's 8 questions on the homepage, collection and product pages (with FAQPage structured data). The delivery answer no longer says free delivery.
+- Collection page titles and intros follow the live category pages.
+- "Add to box" (the round + on cards) only counts and shows a toast; there is no real cart here.
 
 ## Saved versions (do not edit)
 
