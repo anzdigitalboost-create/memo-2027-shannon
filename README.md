@@ -85,6 +85,9 @@ Edits here do not touch the original repo or its live page.
 - Menu matches the live site: Shop all, Core flavours, Seasonal specials, Mini cakes (each with a dropdown of its cakes), About us, Contact us; the phone menu adds Useful info and Flavour archive.
 - FAQ: the live site's 8 questions on the homepage, collection and product pages (with FAQPage structured data). The delivery answer no longer says free delivery.
 - Collection page titles and intros follow the live category pages.
+- Product page add-ons ("Make it special"): this season's decoration (+$5, only in its date window: Christmas 20 Nov to 24 Dec, Valentine's, Mother's Day, Father's Day; preview with `?season=christmas|valentines|mothers|fathers`) plus everyday extras (candles $3, number candle $4, gift card $3, mug $15). Items and prices are examples to confirm with Memo; edit `MEMO_SEASONS` and `MEMO_ADDONS` in `assets/products.js`. In Shopify: an add-ons app, or add-ons as hidden products added as extra line items.
+- Product page delivery check: postcode in, zone and fee out. Draft zones $5 (central), $10 (North Shore, West, South), $15 (outer Auckland) in `MEMO_ZONES`; other postcodes are asked to call. The fee itself is charged at checkout. In Shopify: Shipping and delivery > Local delivery, one zone per price with the same postcodes.
+- `+` button colour options to compare: `?plus=outline`, `?plus=ink` (default Memo red).
 - "Add to box" (the round + on cards) only counts and shows a toast; there is no real cart here.
 
 ## Saved versions (do not edit)

@@ -87,7 +87,7 @@ var MEMO_PRODUCTS = [
 var MEMO_COLS = { all: 'All cakes', core: 'Core flavours', seasonal: 'Seasonal specials', mini: 'Mini cakes' };
 /* collection copy and page titles follow the live category pages */
 var MEMO_COL_COPY = {
-  all: ['All cakes | Memo Cakery, Auckland', 'Every cake is made to order in our Newmarket kitchen. Order by midday for tomorrow, then choose pickup or delivery at checkout.'],
+  all: ['All cakes | Memo Cakery, Auckland', 'Every cake is made to order in our Newmarket kitchen. Order by 8pm for tomorrow, then choose pickup or delivery at checkout.'],
   core: ['Best Cake Flavours in Auckland | Memo Cakery', 'Our core flavours, on the menu all year. Made with good ingredients for birthdays, gatherings and any day that needs a cake.'],
   seasonal: ['Seasonal Cakes in Auckland | Memo Cakery', 'Limited flavours for the season and for special occasions. Here for a short time only.'],
   mini: ['Mini Cakes in Auckland NZ | Memo Cakery', 'Our favourite flavours in a small size, serving four. For small celebrations and treats for yourself.']
@@ -111,6 +111,49 @@ var MEMO_FAQ = [
   ['Can I get a message on the cake?', 'Yes, as long as it is not too long. Longer messages can go on a card. Add it on the cake page or leave a note at checkout.'],
   ['I need a cake today. Can you help?', 'Call 022 583 9000 or message us on Instagram and we will see what we can do.']
 ];
+
+/* Add-ons: extras on top of the cake, priced per cake. Seasonal ones show only in their window
+   (preview any with ?season=christmas|valentines|mothers|fathers). Prices and items are examples to confirm with Memo.
+   Shopify: an add-on app (or add-ons as hidden products added as extra line items). */
+var MEMO_SEASONS = [
+  { id: 'christmas', from: '11-20', to: '12-24', name: 'Christmas decoration', note: 'Festive toppers and a touch of gold on top of your cake.', price: 5, icon: 'tree', color: '#2F6B3A' },
+  { id: 'valentines', from: '02-01', to: '02-14', name: "Valentine's decoration", note: 'Hearts and roses on top of your cake.', price: 5, icon: 'heart', color: '#D9677A' },
+  { id: 'mothers', from: '04-25', to: '05-12', name: "Mother's Day decoration", note: 'Fresh-looking flowers and a "Mum" topper.', price: 5, icon: 'flower', color: '#C9973F' },
+  { id: 'fathers', from: '08-20', to: '09-07', name: "Father's Day decoration", note: 'A "Dad" topper and chocolate details.', price: 5, icon: 'tie', color: '#3B2A22' }
+];
+var MEMO_ADDONS = [
+  { id: 'candles', name: 'Birthday candles', note: 'A set of 10 thin candles.', price: 3, icon: 'candle' },
+  { id: 'number', name: 'Number candle', note: 'Tell us the number at checkout.', price: 4, icon: 'number' },
+  { id: 'card', name: 'Gift card', note: 'For a longer message. Write it at checkout.', price: 3, icon: 'card' },
+  { id: 'mug', name: 'Memo mug', note: 'Our ceramic mug, to keep.', price: 15, icon: 'mug' }
+];
+function memoSeason() {
+  var q = new URLSearchParams(location.search).get('season');
+  if (q) return MEMO_SEASONS.filter(function (s) { return s.id === q; })[0] || null;
+  var d = new Date(), md = ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  return MEMO_SEASONS.filter(function (s) { return md >= s.from && md <= s.to; })[0] || null;
+}
+var MEMO_ICONS = {
+  tree: '<path d="M12 3l5 7h-3l4 6h-4l3 4H7l3-4H6l4-6H7z"/><path d="M12 20v2"/>',
+  heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+  flower: '<circle cx="12" cy="10" r="2.5"/><path d="M12 7.5a2.5 2.5 0 1 1 2.4-3.2M14.5 10a2.5 2.5 0 1 1 3.2 2.4M12 12.5a2.5 2.5 0 1 1-2.4 3.2M9.5 10a2.5 2.5 0 1 1-3.2-2.4M12 13v8"/>',
+  tie: '<path d="M10 3h4l-1 3 2 11-3 4-3-4 2-11z"/>',
+  candle: '<path d="M8 21V11M12 21V9M16 21V11"/><path d="M8 8.5c-.8-.8-.8-1.8 0-3 .8 1.2.8 2.2 0 3zM12 6.5c-.8-.8-.8-1.8 0-3 .8 1.2.8 2.2 0 3zM16 8.5c-.8-.8-.8-1.8 0-3 .8 1.2.8 2.2 0 3z"/><path d="M5 21h14"/>',
+  number: '<path d="M9 8a3 3 0 1 1 5.2 2L9 17h6"/><path d="M12 4.5c-.6-.6-.6-1.4 0-2.3.6.9.6 1.7 0 2.3z"/><path d="M6 21h12"/>',
+  card: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 9l9 5 9-5"/>',
+  mug: '<path d="M5 8h11v8a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M9 3.5c-.6.8-.6 1.5 0 2.3M12 3.5c-.6.8-.6 1.5 0 2.3"/>'
+};
+function memoIcon(n) { return '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (MEMO_ICONS[n] || '') + '</svg>'; }
+
+/* Delivery zones by postcode. Draft: $5 / $10 / $15, to confirm with Memo.
+   Zone 1 = close to the Newmarket kitchen, zone 2 = the rest of the old free-delivery area, zone 3 = its edges and the nearby
+   rural areas. Shopify: Settings > Shipping and delivery > Local delivery, one zone per price with these postcodes. */
+var MEMO_ZONES = [
+  { zone: 1, price: 5, area: 'Central Auckland', codes: '1010 1011 1021 1022 1023 1024 1025 1026 1041 1042 1050 1051 1052 1060 1061 1062 1071 1072' },
+  { zone: 2, price: 10, area: 'North Shore, West and South Auckland', codes: '0600 0602 0610 0614 0620 0622 0624 0626 0627 0629 0630 0632 2010 2012 2013 2014 2016 2019 2022 2023 2024 2025 2104 2241' },
+  { zone: 3, price: 15, area: 'Outer Auckland', codes: '0604 0612 0618 0792 0793 0794 0810 0812 0814 0816 0930 0931 0932 2018 2102 2103 2105 2110 2112 2113 2571 2576 2582' }
+];
+function memoZone(pc) { return MEMO_ZONES.filter(function (z) { return z.codes.split(' ').indexOf(pc) > -1; })[0] || null; }
 
 function memoImg(p, n) { return (window.MEMO_BASE || '../') + 'assets/img/p/' + p.id + '-' + n + '.jpg'; }
 function memoCard(p) { return (window.MEMO_BASE || '../') + 'assets/img/p/' + p.id + '-card.jpg'; }
