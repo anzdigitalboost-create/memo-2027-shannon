@@ -112,26 +112,37 @@ var MEMO_FAQ = [
   ['I need a cake today. Can you help?', 'Call 022 583 9000 or message us on Instagram and we will see what we can do.']
 ];
 
-/* Add-ons: extras on top of the cake, priced per cake. Seasonal ones show only in their window
-   (preview any with ?season=christmas|valentines|mothers|fathers). Prices and items are examples to confirm with Memo.
-   Shopify: an add-on app (or add-ons as hidden products added as extra line items). */
+/* Add-ons.
+   1) Seasonal decoration: a design our team puts on the cake for a holiday, shown with a photo, +$5, only between its dates.
+      Up to 21 days before it starts, it shows as "available from" (not selectable). img = photo path (to come from Memo).
+      Preview with ?season=christmas|valentines|mothers|fathers. Dates and prices are examples.
+   2) Extras: small items added to the order (candles, card, mug). Examples to confirm.
+   Shopify: the decoration and extras are add-on products (or an add-ons app); the theme shows the decoration only
+   between the dates stored on it (metafields), using the same logic as below. */
 var MEMO_SEASONS = [
-  { id: 'christmas', from: '11-20', to: '12-24', name: 'Christmas decoration', note: 'Festive toppers and a touch of gold on top of your cake.', price: 5, icon: 'tree', color: '#2F6B3A' },
-  { id: 'valentines', from: '02-01', to: '02-14', name: "Valentine's decoration", note: 'Hearts and roses on top of your cake.', price: 5, icon: 'heart', color: '#D9677A' },
-  { id: 'mothers', from: '04-25', to: '05-12', name: "Mother's Day decoration", note: 'Fresh-looking flowers and a "Mum" topper.', price: 5, icon: 'flower', color: '#C9973F' },
-  { id: 'fathers', from: '08-20', to: '09-07', name: "Father's Day decoration", note: 'A "Dad" topper and chocolate details.', price: 5, icon: 'tie', color: '#3B2A22' }
+  { id: 'christmas', from: '12-08', to: '12-22', dates: '8 to 22 December', name: 'Christmas decoration', note: 'Our Christmas design on top of your cake: festive toppers, berries and a touch of gold.', price: 5, img: '', icon: 'tree', color: '#2F6B3A' },
+  { id: 'valentines', from: '02-01', to: '02-14', dates: '1 to 14 February', name: "Valentine's decoration", note: 'Our Valentine\'s design: hearts and roses on top of your cake.', price: 5, img: '', icon: 'heart', color: '#D9677A' },
+  { id: 'mothers', from: '04-25', to: '05-10', dates: '25 April to 10 May', name: "Mother's Day decoration", note: 'Our Mother\'s Day design: flowers and a "Mum" topper.', price: 5, img: '', icon: 'flower', color: '#C9973F' },
+  { id: 'fathers', from: '08-20', to: '09-06', dates: '20 August to 6 September', name: "Father's Day decoration", note: 'Our Father\'s Day design: a "Dad" topper and chocolate details.', price: 5, img: '', icon: 'tie', color: '#3B2A22' }
 ];
 var MEMO_ADDONS = [
-  { id: 'candles', name: 'Birthday candles', note: 'A set of 10 thin candles.', price: 3, icon: 'candle' },
-  { id: 'number', name: 'Number candle', note: 'Tell us the number at checkout.', price: 4, icon: 'number' },
-  { id: 'card', name: 'Gift card', note: 'For a longer message. Write it at checkout.', price: 3, icon: 'card' },
-  { id: 'mug', name: 'Memo mug', note: 'Our ceramic mug, to keep.', price: 15, icon: 'mug' }
+  { id: 'candles', name: 'Birthday candles', price: 3 },
+  { id: 'number', name: 'Number candle', price: 4 },
+  { id: 'card', name: 'Gift card', price: 3 },
+  { id: 'mug', name: 'Memo mug', price: 15 }
 ];
+/* returns { s: season, open: true|false } or null */
 function memoSeason() {
   var q = new URLSearchParams(location.search).get('season');
-  if (q) return MEMO_SEASONS.filter(function (s) { return s.id === q; })[0] || null;
-  var d = new Date(), md = ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
-  return MEMO_SEASONS.filter(function (s) { return md >= s.from && md <= s.to; })[0] || null;
+  if (q) { var f = MEMO_SEASONS.filter(function (s) { return s.id === q; })[0]; return f ? { s: f, open: true } : null; }
+  var d = new Date(), y = d.getFullYear(), md = function (x) { return ('0' + (x.getMonth() + 1)).slice(-2) + '-' + ('0' + x.getDate()).slice(-2); }, now = md(d);
+  for (var i = 0; i < MEMO_SEASONS.length; i++) {
+    var s = MEMO_SEASONS[i];
+    if (now >= s.from && now <= s.to) return { s: s, open: true };
+    var start = new Date(y + '-' + s.from + 'T00:00:00'), days = (start - d) / 864e5;
+    if (days > 0 && days <= 21) return { s: s, open: false };
+  }
+  return null;
 }
 var MEMO_ICONS = {
   tree: '<path d="M12 3l5 7h-3l4 6h-4l3 4H7l3-4H6l4-6H7z"/><path d="M12 20v2"/>',

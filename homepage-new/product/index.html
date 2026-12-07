@@ -8,9 +8,9 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <link rel="icon" href="https://memocakery.co.nz/wp-content/uploads/2023/08/cropped-Memo-Favicon-32x32.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="../assets/memo-base.css">
-<link rel="stylesheet" href="../assets/shop.css">
-<link rel="stylesheet" href="../assets/nav.css">
+<link rel="stylesheet" href="../assets/memo-base.css?v=202612071551">
+<link rel="stylesheet" href="../assets/shop.css?v=202612071551">
+<link rel="stylesheet" href="../assets/nav.css?v=202612071551">
 <script>(function(){var k='memo-plus',v=new URLSearchParams(location.search).get('plus');if(v!==null){v=['outline','ink'].indexOf(v)>-1?v:'';sessionStorage.setItem(k,v)}else v=sessionStorage.getItem(k)||'';if(v)document.documentElement.classList.add('plus-'+v)})();</script>
 </head>
 <body>
@@ -53,8 +53,9 @@
         </div>
 
         <fieldset class="p-extras">
-          <legend class="p-label">Make it special <span>Optional</span></legend>
-          <div id="extras" class="p-extra-list"></div>
+          <legend class="p-label">Add-ons <span>Optional</span></legend>
+          <div id="deco"></div>
+          <div id="extras" class="p-chips" role="group" aria-label="Extras"></div>
         </fieldset>
 
         <div class="p-buy">
@@ -114,7 +115,7 @@
   <div class="e-toast" id="toast" role="status" hidden></div>
 </div>
 
-<script src="../assets/products.js"></script>
+<script src="../assets/products.js?v=202612071551"></script>
 <script>
 (function () {
   var id = new URLSearchParams(location.search).get('p');
@@ -167,18 +168,24 @@
   $('minus').onclick = function () { qty = Math.max(1, qty - 1); $('qty').textContent = qty; drawSizes(); };
   $('plus').onclick = function () { qty = Math.min(9, qty + 1); $('qty').textContent = qty; drawSizes(); };
 
-  // add-ons: this season's decoration (if any) first, then everyday extras
-  var season = memoSeason(), extras = (season ? [Object.assign({ seasonal: true }, season)] : []).concat(MEMO_ADDONS), picked = {};
+  // add-ons: this season's decoration (with its photo), then small extras as chips
+  var ss = memoSeason(), picked = {}, extras = MEMO_ADDONS.slice();
+  if (ss && ss.open) extras.unshift(ss.s);
   function extraTotal() { var t = 0; extras.forEach(function (x) { if (picked[x.id]) t += x.price; }); return t; }
-  $('extras').innerHTML = extras.map(function (x) {
-    return '<button type="button" class="p-extra' + (x.seasonal ? ' seasonal' : '') + '" role="checkbox" aria-checked="false" data-id="' + x.id + '">' +
-      '<span class="p-extra-ic"' + (x.color ? ' style="background:' + x.color + ';color:#fff"' : '') + '>' + memoIcon(x.icon) + '</span>' +
-      '<span class="p-extra-t"><b>' + x.name + (x.seasonal ? ' <em>Limited</em>' : '') + '</b><small>' + x.note + '</small></span>' +
-      '<span class="p-extra-p">+$' + x.price + '</span></button>';
+  if (ss) {
+    var d = ss.s, pic = d.img ? '<img src="' + d.img + '" alt="' + d.name + ' example">' : '<span class="p-deco-ph" style="background:' + d.color + '">' + memoIcon(d.icon) + '<small>Photo to come</small></span>';
+    $('deco').innerHTML = '<button type="button" class="p-deco" role="checkbox" aria-checked="false" data-id="' + d.id + '"' + (ss.open ? '' : ' disabled') + '>' +
+      '<span class="p-deco-pic">' + pic + '</span>' +
+      '<span class="p-deco-t"><em>' + (ss.open ? 'Limited · ' + d.dates : 'Available ' + d.dates) + '</em><b>' + d.name + '</b><small>' + d.note + '</small></span>' +
+      '<span class="p-extra-p">' + (ss.open ? '+$' + d.price : 'Soon') + '</span></button>';
+  } else $('deco').remove();
+  $('extras').innerHTML = MEMO_ADDONS.map(function (x) {
+    return '<button type="button" class="chip p-chip" aria-pressed="false" data-id="' + x.id + '">' + x.name + ' <span>+$' + x.price + '</span></button>';
   }).join('');
-  $('extras').onclick = function (e) {
-    var t = e.target.closest('.p-extra'); if (!t) return;
-    picked[t.dataset.id] = !picked[t.dataset.id]; t.setAttribute('aria-checked', !!picked[t.dataset.id]); drawSizes();
+  document.querySelector('.p-extras').onclick = function (e) {
+    var t = e.target.closest('[data-id]'); if (!t || t.disabled) return;
+    picked[t.dataset.id] = !picked[t.dataset.id];
+    t.setAttribute(t.classList.contains('p-chip') ? 'aria-pressed' : 'aria-checked', !!picked[t.dataset.id]); drawSizes();
   };
   drawSizes();
 
