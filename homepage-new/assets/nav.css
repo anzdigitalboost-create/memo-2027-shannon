@@ -1,7 +1,12 @@
 /* Main menu, same items as memocakery.co.nz: Shop all, Core flavours, Seasonal specials, Mini cakes, About us, Contact us.
-   Desktop: pills with a dropdown of cakes. Below 1240px: the Menu button opens the full list. */
+   Desktop: four pills each side of the logo (shop on the left; phone, about, contact and box on the right), the header row
+   runs wider than the page (1440px) so neither side runs into the logo. Phone shows from 1440px.
+   Below 1320px: the Menu button opens the full list. */
 .e-nav a{white-space:nowrap}
 .e-nav{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+.e-nav.e-wrap{max-width:1440px}
+.e-nav-r a.e-tel{display:none}
+@media (min-width:1440px){.e-nav-r a.e-tel{display:inline-flex}}
 .e-nav-l,.e-nav-r{gap:6px}
 .e-nav-l > a:not(.e-burger),.nav-dd > a,.e-nav-r a.e-call{padding:0 14px;font-size:14.5px}
 .e-nav a.e-burger{display:none}
@@ -28,7 +33,7 @@
 .gd-menu hr{border:0;border-top:1px solid rgba(14,15,12,.1);margin:6px 8px;width:auto}
 .gd-menu .gd-tel{color:#E85248}
 
-@media (max-width:1240px){
+@media (max-width:1320px){
   .e-nav{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
   .e-nav-l > :not(.e-burger),.e-nav-r a.e-call{display:none!important}
   .e-burger{display:inline-flex!important}
@@ -42,8 +47,13 @@
 @media (max-width:900px){.e-foot-grid{grid-template-columns:1fr 1fr}}
 
 /* quick add: a round + instead of a full "Add to box" button on every card */
-.e-add.e-plus{flex:none;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;font:400 26px/1 Geist,sans-serif;background:var(--ink)}
-.e-add.e-plus:hover{background:var(--red)}
+.e-add.e-plus{flex:none;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;font:400 26px/1 Geist,sans-serif;background:var(--red);color:#fff;transition:background .15s,color .15s}
+.e-add.e-plus:hover{background:#d4443b}
+/* options to compare (?plus=outline or ?plus=ink); default is the filled Memo red, same as the old Add to box */
+html.plus-outline .e-add.e-plus{background:#fff;color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}
+html.plus-outline .e-add.e-plus:hover{background:var(--red);color:#fff}
+html.plus-ink .e-add.e-plus{background:var(--ink)}
+html.plus-ink .e-add.e-plus:hover{background:var(--red)}
 .e .e-card-row:has(> .e-plus){flex-direction:row;align-items:center}
 .e .e-card-row .e-add.e-plus{width:44px}
 @media (max-width:900px){.e .e-card-row .e-add.e-plus{width:40px}}
